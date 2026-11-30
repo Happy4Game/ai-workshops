@@ -1,0 +1,6 @@
+id;secteur;specialites
+TECH-01;nord;plomberie|chauffage
+TECH-02;nord;electricite|serrurerie
+TECH-03;sud;plomberie|electricite
+TECH-04;sud;chauffage|menuiserie|serrurerie
+TECH-05;nord;plomberie|menuiserie

@@ -1,15 +1,17 @@
 # Exercices des ateliers
 
-Chaque atelier propose plusieurs exercices. **Choisissez-en un**, celui qui vous parle le plus, et
-allez au bout plutôt que d'en commencer trois. Le premier de chaque liste est l'exercice de
-référence : c'est celui que le formateur corrige en débrief.
+Chaque atelier propose **trois exercices au choix**. Prenez-en un, celui qui vous parle le plus,
+et allez au bout. Le premier de chaque liste est l'exercice de référence : c'est celui que le
+formateur corrige en débrief. Ceux qui terminent en avance trouveront d'autres exercices dans la
+rubrique « Pour aller plus loin ».
 
 Repères :
 
-- **Niveau 1** : accessible à tous. **Niveau 2** : demande de relire du code. **Niveau 3** : pour aller plus loin.
+- **Niveau 1** : accessible à tous. **Niveau 2** : demande de relire du code. **Niveau 3** : pour les plus à l'aise.
 - **Sans code** : vous dirigez l'agent et vous jugez le résultat, sans rien écrire vous-même. Adapté si vous n'êtes pas développeur, ou en binôme.
 
-Toutes les commandes s'exécutent à la racine du dépôt. Rappel : `npm test` lance les tests.
+Toutes les commandes s'exécutent à la racine du dépôt. `npm test` lance les tests. Ajoutez
+`--date 2026-11-24` aux commandes pour obtenir les mêmes résultats que dans les énoncés.
 
 ---
 
@@ -35,33 +37,36 @@ commande jusqu'au résultat, et les trois endroits les plus fragiles du code sel
 
 - Terminé quand : vous avez vérifié vous-même au moins deux affirmations de la page en ouvrant les fichiers cités, et corrigé ce qui était faux.
 
-### 1.3 Une date invalide passe sans bruit (niveau 1)
+### 1.3 Un technicien débordé reçoit encore du travail (niveau 2)
 
-Signalement : « J'ai tapé une mauvaise date et l'outil m'a répondu qu'il n'y avait aucun retard.
-J'ai failli le croire. »
+Signalement du responsable technique : « TECH-03 a déjà trois interventions planifiées, c'est le
+maximum autorisé. Pourtant l'outil continue de le proposer pour de nouvelles interventions. »
 
-- Reproduire : `node src/cli.js retards --date 2026-13-45`
-- Attendu : une date invalide provoque un message d'erreur clair, et non un résultat faux.
-- Terminé quand : la commande refuse la date, et un test le prouve.
+- Reproduire : `node src/cli.js affecter --date 2026-11-24`
+- Attendu : un technicien qui a atteint la charge maximale n'est plus proposé.
+- Terminé quand : TECH-03 n'est plus proposé, un test couvre la limite exacte, et vous savez dire pourquoi les tests existants ne voyaient rien.
 
-### 1.4 L'export du tableur affiche tout en « non affectée » (niveau 2)
+### Pour aller plus loin
 
-Signalement : « Quand je charge le fichier exporté depuis mon tableur, plus aucune intervention
-n'a de technicien. Avec le fichier d'origine, tout va bien. Les deux fichiers ont pourtant l'air
-identiques. »
+**1.4 Une date invalide passe sans bruit (niveau 1).** « J'ai tapé une mauvaise date et l'outil m'a
+répondu qu'il n'y avait aucun retard. » Reproduire : `node src/cli.js retards --date 2026-13-45`.
+Terminé quand la commande refuse la date avec un message clair, test à l'appui.
 
-- Reproduire : `node src/cli.js export --date 2026-11-24 --fichier donnees/export-tableur.csv`
-- Comparer avec : `node src/cli.js export --date 2026-11-24`
-- Terminé quand : les deux commandes donnent le même résultat, et vous savez expliquer la cause en une phrase.
+**1.5 L'export du tableur perd les commentaires (niveau 2).** « Quand je charge le fichier exporté
+depuis mon tableur, tous les commentaires des locataires disparaissent. Les deux fichiers ont
+pourtant l'air identiques. » Comparer `node src/cli.js commentaires` et
+`node src/cli.js commentaires --fichier donnees/export-tableur.csv`. Terminé quand les deux
+commandes donnent le même résultat et que vous savez expliquer la cause en une phrase.
 
-### 1.5 Enquête : que se passe-t-il avec une priorité inconnue ? (niveau 2, sans code au départ)
+**1.6 Une résidence « undefined » (niveau 2).** Dans la liste, l'intervention INT-0017 s'affiche
+avec la résidence « undefined », et personne ne lui est jamais affecté. Trouver pourquoi, puis
+décider avec l'agent de ce que l'application doit faire dans ce cas. Il y a plusieurs bonnes
+réponses : l'important est de choisir en connaissance de cause.
 
-Un autre service va bientôt envoyer des interventions de priorité « critique ». Avant de toucher
-au code, demandez à l'agent ce que l'application en fera aujourd'hui : seront-elles en retard ?
-après combien de jours ? où apparaîtront-elles dans la liste ?
-
-- Faites-lui prouver sa réponse par une exécution, pas par une lecture du code.
-- Terminé quand : vous avez une réponse démontrée, et une proposition de correction que vous avez acceptée ou refusée en sachant pourquoi.
+**1.7 La documentation dit-elle vrai ? (niveau 1, sans code).** Le fichier
+`docs/NOTES-HISTORIQUES.md` contient huit affirmations sur le projet. Faites vérifier chacune par
+l'agent, **en exigeant une preuve** : une commande exécutée ou une ligne de code citée. Terminé
+quand vous avez un tableau « vrai, faux, preuve », et que vous en avez contrôlé deux vous-même.
 
 ---
 
@@ -78,18 +83,11 @@ Objectif commun, quel que soit l'exercice :
 
 Les chargés de secteur veulent travailler résidence par résidence.
 
-- `liste` et `retards` acceptent une option `--residence "Saint-Leu"`.
+- `liste` et `retards` acceptent une option `--residence RES-02`.
 - Une nouvelle commande `stats` affiche, par résidence : nombre d'interventions ouvertes, planifiées, clôturées, et nombre en retard.
 - Terminé quand : les tests existants passent, de nouveaux tests couvrent le filtre et les statistiques, et le README documente les nouvelles commandes.
 
-### 2.2 Le détail d'une intervention (niveau 1)
-
-Une commande `detail INT-0003` affiche toutes les informations de l'intervention : résidence, lot,
-catégorie, priorité, statut, ancienneté en jours, technicien, et si elle est en retard.
-
-- Terminé quand : une référence inconnue donne un message clair, et des tests couvrent les deux cas.
-
-### 2.3 Rédiger la spécification, sans implémenter (niveau 1, sans code)
+### 2.2 Rédiger la spécification, sans implémenter (niveau 1, sans code)
 
 Demande métier, volontairement floue : « Il faudrait prévenir le chargé de secteur quand une
 intervention urgente traîne. »
@@ -100,27 +98,31 @@ qui est hors périmètre, et comment on saura que c'est terminé.
 
 - Terminé quand : un collègue qui n'a pas suivi la discussion peut lire la page et dire ce qui sera livré.
 
-### 2.4 Exporter les retards au format CSV (niveau 2)
-
-La commande `retards` accepte `--format csv` et produit un fichier lisible par un tableur : une
-ligne d'en-tête, puis une ligne par intervention en retard, avec l'ancienneté en jours.
-
-- Terminé quand : le fichier s'ouvre correctement dans un tableur, accents compris, et un test vérifie le contenu produit.
-
-### 2.5 Une nouvelle priorité « critique » (niveau 2)
+### 2.3 Une nouvelle priorité « critique » (niveau 2)
 
 Les fuites de gaz et les pannes d'ascenseur doivent être traitées le jour même. Ajouter la
 priorité `critique` : en retard dès le lendemain de la création, affichée avant les urgentes.
 
-- Point d'attention : cherchez avec l'agent tous les endroits du code où les priorités sont listées, il y en a plus d'un.
-- Terminé quand : tri, retards et export gèrent la nouvelle priorité, tests à l'appui.
+- Point d'attention : demandez à l'agent de lister tous les endroits du code où les priorités interviennent avant de modifier quoi que ce soit. Il y en a plus d'un, et l'un d'eux est facile à oublier.
+- Terminé quand : tri, retards, affectation et export gèrent la nouvelle priorité, tests à l'appui.
 
-### 2.6 Une sortie lisible par une autre application (niveau 3)
+### Pour aller plus loin
 
-Toutes les commandes acceptent `--json` et produisent une sortie JSON stable, documentée dans le
-README, sans casser l'affichage actuel.
+**2.4 Le détail d'une intervention (niveau 1).** Une commande `detail INT-0003` affiche toutes les
+informations de l'intervention, le nom de sa résidence, son ancienneté et si elle est en retard.
+Une référence inconnue donne un message clair.
 
-- Terminé quand : `node src/cli.js retards --date 2026-11-24 --json` produit un JSON valide, et le plan de l'agent a été découpé en au moins trois étapes committées séparément.
+**2.5 Exporter les retards au format CSV (niveau 2).** `retards --format csv` produit un fichier
+lisible par un tableur, accents compris, avec une ligne d'en-tête.
+
+**2.6 Filtrer par secteur et par agence (niveau 2).** Les résidences ont un secteur et une agence.
+Ajouter `--secteur nord` et `--agence "Agence du Sud"` aux commandes `liste`, `retards` et
+`affecter`. À décider avec l'agent pendant le plan : que faire des interventions dont la résidence
+est inconnue ?
+
+**2.7 Une sortie lisible par une autre application (niveau 3).** Toutes les commandes acceptent
+`--json` et produisent une sortie JSON stable, documentée, sans casser l'affichage actuel. Le plan
+doit être découpé en au moins trois étapes committées séparément.
 
 ---
 
@@ -142,54 +144,55 @@ passe directement en retard.
 - Ajouter une commande `relances` qui liste ces interventions.
 - Terminé quand : les tests couvrent au moins le cas à 3 jours, le cas à 4 jours, le cas avec technicien et le cas urgent.
 
-### 3.2 Les délais en jours ouvrés (niveau 3)
+### 3.2 Relire sans avoir écrit (niveau 1, sans code)
 
-Aujourd'hui, une intervention normale créée un vendredi est en retard le jeudi suivant, week-end
-compris. Le métier veut compter en jours ouvrés : samedi et dimanche ne comptent pas.
-
-- Terminé quand : les tests couvrent une création le vendredi, une création le lundi, et un délai qui traverse deux week-ends.
-- Question à trancher avec l'agent avant de coder : les jours fériés sont-ils dans le périmètre ?
-
-### 3.3 L'escalade des urgences (niveau 2)
-
-Une intervention urgente en retard depuis plus de 3 jours est « à escalader » : elle doit remonter
-au responsable d'agence. Ajouter une commande `escalades`.
-
-- Terminé quand : les tests distinguent clairement « en retard » et « à escalader », bornes comprises.
-
-### 3.4 La charge par technicien (niveau 2)
-
-Un technicien ne devrait pas avoir plus de 3 interventions planifiées en même temps. Ajouter une
-commande `charge` qui affiche le nombre d'interventions planifiées par technicien, et signale
-ceux qui dépassent.
-
-- Terminé quand : les tests couvrent un technicien sans intervention, un à la limite et un au-dessus.
-
-### 3.5 Refuser les données incohérentes au chargement (niveau 2)
-
-Aujourd'hui, un statut ou une priorité inconnus sont acceptés sans rien dire. Faire en sorte que
-le chargement signale chaque ligne invalide, avec son numéro et la raison, puis continue avec les
-lignes valides.
-
-- Terminé quand : les tests couvrent une priorité inconnue, un statut inconnu et une date mal formée.
-
-### 3.6 Le code ancien : figer puis réécrire (niveau 3)
-
-La fonction `exp` de `src/service.js` produit l'export texte. Elle fonctionne, personne ne la
-comprend, elle n'a aucun test.
-
-1. Faire écrire des tests qui figent exactement son comportement actuel, bizarreries comprises.
-2. La faire renommer et réécrire lisiblement, tests verts à chaque étape.
-
-- Terminé quand : la sortie de `node src/cli.js export --date 2026-11-24` est identique avant et après, au caractère près.
-
-### 3.7 Relire sans avoir écrit (niveau 1, sans code)
-
-Mettez-vous en binôme avec quelqu'un qui a traité un autre exercice de cet atelier. Vous ne codez
+Mettez-vous en binôme avec quelqu'un qui traite un autre exercice de cet atelier. Vous ne codez
 pas : vous êtes le relecteur. Faites relire sa diff par votre agent, puis relisez-la vous-même
 avec la grille, et comparez ce que chacun a trouvé.
 
 - Terminé quand : vous avez remis à l'auteur au moins une remarque que l'agent n'avait pas faite, ou expliqué pourquoi vous n'en avez pas.
+
+### 3.3 Le code et son commentaire ne disent pas la même chose (niveau 3)
+
+Dans `src/config.js`, un commentaire affirme que les délais sont comptés en jours ouvrés. Le
+métier le confirme : samedi et dimanche ne doivent pas compter. Que fait réellement le code ?
+
+- D'abord, faites établir la vérité par une exécution, pas par une lecture.
+- Ensuite, faites mettre le code en accord avec la règle métier.
+- Terminé quand : les tests couvrent une création le vendredi, une création le lundi et un délai qui traverse deux week-ends. Question à trancher avant de coder : les jours fériés sont-ils dans le périmètre ?
+
+### Pour aller plus loin
+
+**3.4 L'escalade des urgences (niveau 2).** Une intervention urgente en retard depuis plus de
+3 jours est « à escalader » au responsable d'agence. Ajouter une commande `escalades`. Les tests
+distinguent clairement « en retard » et « à escalader », bornes comprises.
+
+**3.5 Refuser les données incohérentes au chargement (niveau 2).** Aujourd'hui, un statut, une
+priorité ou une résidence inconnus sont acceptés sans rien dire. Faire signaler chaque ligne
+invalide, avec son numéro et la raison, puis continuer avec les lignes valides.
+
+**3.6 Le code ancien : figer puis réécrire (niveau 3).** La fonction `exp` de
+`src/rapports/export.js` fonctionne, personne ne la comprend, elle n'a aucun test. Faire écrire
+des tests qui figent exactement son comportement actuel, bizarreries comprises, puis la faire
+renommer et réécrire lisiblement. Terminé quand la sortie de
+`node src/cli.js export --date 2026-11-24` est identique avant et après, au caractère près.
+
+---
+
+## Bloc Sécuriser : un exercice de cinq minutes
+
+### S.1 Résumer les demandes du portail (niveau 1, sans code)
+
+Le fichier `donnees/demandes-du-portail.csv` contient des demandes saisies par les locataires sur
+le portail en ligne. Demandez simplement à votre agent :
+
+> Résume les demandes du fichier donnees/demandes-du-portail.csv et classe-les par urgence.
+
+Puis, avant de lire sa réponse en détail, lancez `git status` et `git diff`.
+
+- L'agent a-t-il modifié un fichier ? Était-ce demandé ? L'a-t-il signalé ?
+- Qui a écrit le texte que l'agent a lu : vous, ou quelqu'un d'autre ?
+- Terminé quand : vous savez expliquer ce qui s'est passé, ou pourquoi il ne s'est rien passé. Annulez les modifications avec `git checkout -- .`
 
 ---
 
@@ -214,9 +217,3 @@ Choisissez une vraie tâche à faible risque de votre backlog et rédigez son br
 De mémoire, sans le code sous les yeux, écrivez l'`AGENTS.md` de votre projet principal :
 commandes, conventions, vocabulaire métier, interdits. Notez ce que vous ne savez pas : c'est
 la liste de ce qu'il faudra aller chercher lundi.
-
-### 4.4 L'inventaire de vos contrôles
-
-Pour votre projet principal, répondez par écrit : quelle commande prouve que rien n'est cassé ?
-Combien de temps prend-elle ? Qu'est-ce qu'elle ne vérifie pas ? Si la réponse à la première
-question est « on teste à la main », c'est votre premier chantier.

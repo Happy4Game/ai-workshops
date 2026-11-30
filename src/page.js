@@ -10,28 +10,54 @@ export function echapper(texte) {
     .replaceAll('"', "&quot;");
 }
 
+const STATUTS = { ouverte: "Ouverte", planifiee: "Planifiée", cloturee: "Clôturée" };
+
+function dateEnClair(date) {
+  return new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
 const STYLE = `
-  body { font-family: system-ui, sans-serif; margin: 0; background: #f4f5f7; color: #1f2430; }
-  header { background: #1f2a44; color: #fff; padding: 20px 32px; }
-  header h1 { margin: 0; font-size: 22px; }
-  header p { margin: 4px 0 0; opacity: .75; font-size: 14px; }
-  .cartes { display: flex; gap: 16px; flex-wrap: wrap; }
-  .carte { background: #fff; border-radius: 8px; padding: 16px 20px; flex: 1; min-width: 160px; border: 1px solid #e3e5ea; }
-  .carte .nombre { font-size: 32px; font-weight: 700; }
-  .carte .libelle { font-size: 13px; color: #5b6475; }
-  .alerte .nombre { color: #b3261e; }
-  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e3e5ea; border-radius: 8px; font-size: 14px; }
-  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #eef0f3; vertical-align: top; }
-  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #5b6475; background: #fafbfc; }
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; background: #e3e5ea; }
+  :root { --encre: #1b2133; --gris: #667085; --filet: #e6e8ee; --fond: #f5f6f9; --accent: #4353d8; --rouge: #c0362c; --rouge-clair: #fdeceb; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin: 0; background: var(--fond); color: var(--encre); font-size: 14px; line-height: 1.45; }
+  header { background: #fff; border-bottom: 1px solid var(--filet); }
+  header div { max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 20px; }
+  header p { margin: 0; color: var(--gris); }
+  main { max-width: 1240px; margin: 0 auto; padding: 24px 32px 64px; }
+
+  .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .carte { background: #fff; border: 1px solid var(--filet); border-radius: 12px; padding: 18px 20px; }
+  .carte .nombre { font-size: 34px; font-weight: 700; line-height: 1.1; }
+  .carte .libelle { color: var(--gris); margin-top: 4px; }
+  .carte.alerte { border-color: #f1c4c0; background: var(--rouge-clair); }
+  .carte.alerte .nombre { color: var(--rouge); }
+
+  section { background: #fff; border: 1px solid var(--filet); border-radius: 12px; margin-top: 24px; overflow: hidden; }
+  section h2 { font-size: 15px; margin: 0; padding: 16px 20px; border-bottom: 1px solid var(--filet); }
+  .defilement { overflow-x: auto; }
+  .colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 20px; border-bottom: 1px solid var(--filet); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-size: 12px; font-weight: 600; color: var(--gris); background: #fafbfc; white-space: nowrap; }
+  tbody tr:hover { background: #fafbfc; }
+  .reference { font-weight: 600; white-space: nowrap; }
+  .secondaire { color: var(--gris); font-size: 13px; }
+  .nombre-cellule { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.ligne-retard td:first-child { box-shadow: inset 3px 0 0 var(--rouge); }
+
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #eceef2; color: #4a5263; }
   .urgente { background: #fde0dd; color: #8c1d18; }
-  .normale { background: #dfe9fb; color: #1b3f8b; }
-  .basse { background: #e6f1e4; color: #23592a; }
-  .retard { color: #b3261e; font-weight: 600; }
-  .discret { color: #8a92a3; }
-  .barre { background: #e3e5ea; border-radius: 4px; height: 10px; width: 160px; display: inline-block; vertical-align: middle; overflow: hidden; }
-  .barre span { display: block; height: 100%; background: #3b6fd4; }
-  .barre .plein { background: #b3261e; }
+  .normale { background: #e3e8fd; color: #2a3aa8; }
+  .basse { background: #e4f2e7; color: #23592a; }
+  .retard { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--rouge-clair); color: var(--rouge); }
+  .propose { color: var(--gris); font-style: italic; }
+
+  .barre { display: inline-block; vertical-align: middle; width: 140px; height: 8px; margin-right: 10px; border-radius: 4px; background: #eceef2; overflow: hidden; }
+  .barre span { display: block; height: 100%; background: var(--accent); }
+  .barre .plein { background: var(--rouge); }
 `;
 
 function carte(nombre, libelle, alerte = false) {
@@ -45,47 +71,54 @@ export function genererPage({ interventions, residences, techniciens }, date) {
   const charge = chargeParTechnicien(interventions);
 
   const lignesInterventions = trierParPriorite(enCours).map((i) => {
+    const enRetard = estEnRetard(i, date);
     const propose = i.technicien ? null : proposerTechnicien(i, { techniciens, interventions, residences });
     const technicien = i.technicien
       ? echapper(i.technicien)
-      : `<span class="discret">proposé : ${propose ? echapper(propose.id) : "personne"}</span>`;
-    return `<tr>
-      <td>${echapper(i.reference)}</td>
+      : `<span class="propose">proposé : ${propose ? echapper(propose.id) : "personne"}</span>`;
+    return `<tr${enRetard ? ' class="ligne-retard"' : ""}>
+      <td class="reference">${echapper(i.reference)}</td>
       <td><span class="badge ${echapper(i.priorite)}">${echapper(i.priorite)}</span></td>
-      <td>${echapper(i.statut)}</td>
-      <td>${echapper(residences.get(i.residence)?.nom)} / ${echapper(i.lot)}</td>
-      <td>${echapper(i.categorie)}</td>
-      <td>${ageEnJours(i, date)} j${estEnRetard(i, date) ? ' <span class="retard">en retard</span>' : ""}</td>
+      <td>${echapper(STATUTS[i.statut] ?? i.statut)}</td>
+      <td>${echapper(residences.get(i.residence)?.nom)}<div class="secondaire">Lot ${echapper(i.lot)}</div></td>
+      <td>${echapper(i.categorie)}<div class="secondaire">${echapper(i.commentaire)}</div></td>
+      <td>${ageEnJours(i, date)} j${enRetard ? '<span class="retard">en retard</span>' : ""}</td>
       <td>${technicien}</td>
-      <td>${echapper(i.commentaire)}</td>
     </tr>`;
   }).join("\n");
 
   const lignesResidences = [...residences.values()].map((r) => {
     const duLieu = enCours.filter((i) => i.residence === r.code);
-    return `<tr><td>${echapper(r.nom)}</td><td>${echapper(r.secteur)}</td><td>${echapper(r.agence)}</td>
-      <td>${duLieu.length}</td><td>${duLieu.filter((i) => estEnRetard(i, date)).length}</td></tr>`;
+    const enRetard = duLieu.filter((i) => estEnRetard(i, date)).length;
+    return `<tr>
+      <td>${echapper(r.nom)}<div class="secondaire">${echapper(r.agence)}, secteur ${echapper(r.secteur)}</div></td>
+      <td class="nombre-cellule">${duLieu.length}</td>
+      <td class="nombre-cellule">${enRetard ? `<span class="retard">${enRetard}</span>` : "0"}</td>
+    </tr>`;
   }).join("\n");
 
   const lignesTechniciens = techniciens.map((t) => {
     const n = charge.get(t.id) ?? 0;
     const largeur = Math.min(100, Math.round((n / CHARGE_MAX) * 100));
-    return `<tr><td>${echapper(t.id)}</td><td>${echapper(t.secteur)}</td><td>${echapper(t.specialites.join(", "))}</td>
-      <td><span class="barre"><span class="${n >= CHARGE_MAX ? "plein" : ""}" style="width:${largeur}%"></span></span> ${n} / ${CHARGE_MAX}</td></tr>`;
+    return `<tr>
+      <td><span class="reference">${echapper(t.id)}</span><div class="secondaire">Secteur ${echapper(t.secteur)} · ${echapper(t.specialites.join(", "))}</div></td>
+      <td><span class="barre"><span class="${n >= CHARGE_MAX ? "plein" : ""}" style="width:${largeur}%"></span></span>${n} / ${CHARGE_MAX}</td>
+    </tr>`;
   }).join("\n");
 
   return `<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interventions : tableau de bord</title>
 <style>${STYLE}</style>
 </head>
 <body>
-<header>
-  <h1>Interventions : tableau de bord</h1>
-  <p>Situation au ${echapper(date)} · données fictives</p>
-</header>
+<header><div>
+  <h1>Interventions</h1>
+  <p>Situation au ${echapper(dateEnClair(date))} · données fictives</p>
+</div></header>
 <main>
   <div class="cartes">
     ${carte(enCours.length, "interventions en cours")}
@@ -94,23 +127,36 @@ export function genererPage({ interventions, residences, techniciens }, date) {
     ${carte(interventions.length - enCours.length, "clôturées")}
   </div>
 
-  <h2>Interventions en cours</h2>
-  <table>
-    <tr><th>Référence</th><th>Priorité</th><th>Statut</th><th>Résidence / lot</th><th>Catégorie</th><th>Ancienneté</th><th>Technicien</th><th>Commentaire du locataire</th></tr>
-    ${lignesInterventions}
-  </table>
+  <section>
+    <h2>Interventions en cours</h2>
+    <div class="defilement"><table>
+      <thead><tr><th>Référence</th><th>Priorité</th><th>Statut</th><th>Résidence</th><th>Demande</th><th>Ancienneté</th><th>Technicien</th></tr></thead>
+      <tbody>
+      ${lignesInterventions}
+      </tbody>
+    </table></div>
+  </section>
 
-  <h2>Par résidence</h2>
-  <table>
-    <tr><th>Résidence</th><th>Secteur</th><th>Agence</th><th>En cours</th><th>En retard</th></tr>
-    ${lignesResidences}
-  </table>
-
-  <h2>Charge des techniciens</h2>
-  <table>
-    <tr><th>Technicien</th><th>Secteur</th><th>Spécialités</th><th>Interventions planifiées</th></tr>
-    ${lignesTechniciens}
-  </table>
+  <div class="colonnes">
+    <section>
+      <h2>Par résidence</h2>
+      <table>
+        <thead><tr><th>Résidence</th><th class="nombre-cellule">En cours</th><th class="nombre-cellule">En retard</th></tr></thead>
+        <tbody>
+        ${lignesResidences}
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Charge des techniciens</h2>
+      <table>
+        <thead><tr><th>Technicien</th><th>Interventions planifiées</th></tr></thead>
+        <tbody>
+        ${lignesTechniciens}
+        </tbody>
+      </table>
+    </section>
+  </div>
 </main>
 </body>
 </html>

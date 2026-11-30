@@ -18,6 +18,11 @@ const STYLE = `
   header h1 { margin: 0; font-size: 22px; }
   header p { margin: 4px 0 0; opacity: .75; font-size: 14px; }
   header a { color: #fff; }
+  .outils { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; background: #fff; border: 1px solid #e3e5ea; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 14px; }
+  .outils label { display: grid; gap: 4px; font-size: 12px; color: #5b6475; }
+  .outils input, .outils select, .outils button { font: inherit; padding: 6px 10px; border: 1px solid #c9cdd6; border-radius: 6px; background: #fff; }
+  .outils button { background: #1f2a44; color: #fff; border-color: #1f2a44; cursor: pointer; }
+  .outils .droite { margin-left: auto; }
   main { padding: 24px 32px; max-width: 1200px; margin: 0 auto; }
   h2 { font-size: 16px; margin: 32px 0 12px; }
   .cartes { display: flex; gap: 16px; flex-wrap: wrap; }
@@ -43,7 +48,10 @@ function carte(nombre, libelle, alerte = false) {
   return `<div class="carte${alerte ? " alerte" : ""}"><div class="nombre">${nombre}</div><div class="libelle">${echapper(libelle)}</div></div>`;
 }
 
-export function genererPage({ interventions, residences, techniciens, date }) {
+export function genererPage({ interventions, residences, techniciens, date, source = "principal", sources = {} }) {
+  const choixSource = Object.entries(sources).map(([cle, s]) =>
+    `<option value="${echapper(cle)}"${cle === source ? " selected" : ""}>${echapper(s.libelle)}</option>`).join("");
+  const parametres = `date=${encodeURIComponent(date)}&source=${encodeURIComponent(source)}`;
   const enCours = interventions.filter((i) => i.statut !== "cloturee");
   const retards = enCours.filter((i) => estEnRetard(i, date));
   const aAffecter = enCours.filter((i) => i.statut === "ouverte" && !i.technicien);
@@ -92,6 +100,12 @@ export function genererPage({ interventions, residences, techniciens, date }) {
   <p>Situation au ${echapper(date)} · données fictives · <a href="/exercices">Voir les exercices</a></p>
 </header>
 <main>
+  <form class="outils" method="get" action="/">
+    <label>Date de situation<input type="text" name="date" value="${echapper(date)}" size="12"></label>
+    <label>Données<select name="source">${choixSource}</select></label>
+    <button type="submit">Afficher</button>
+    <a class="droite" href="/export.txt?${parametres}">Export texte</a>
+  </form>
   <div class="cartes">
     ${carte(enCours.length, "interventions en cours")}
     ${carte(retards.length, "en retard", retards.length > 0)}

@@ -17,41 +17,37 @@ En fin de journée, supprimez l'environnement depuis github.com/codespaces.
 **Sur votre poste.** Il vous faut Node.js 20 ou plus récent, git et un agent de code. Aucune dépendance à
 installer, pas de `npm install`.
 
-## Commandes
+## Démarrer
 
 ```
-npm test                                         # lancer les tests
-node src/cli.js liste                            # toutes les interventions, par priorité
-node src/cli.js retards --date 2026-11-24        # interventions en retard à cette date
-node src/cli.js affecter --date 2026-11-24       # technicien proposé pour chaque intervention non affectée
-node src/cli.js residences                       # les résidences et leurs interventions en cours
-node src/cli.js commentaires                     # commentaires des locataires sur les interventions en cours
-node src/cli.js export --date 2026-11-24         # export texte (code ancien)
-node src/cli.js page --date 2026-11-24           # écrit le tableau de bord dans sortie/tableau-de-bord.html
-npm run web                                      # sert le tableau de bord sur http://localhost:3000
+npm test        # lancer les tests
+npm run web     # démarrer l'application
 ```
 
-L'option `--date` simule la date du jour, pour obtenir des résultats reproductibles.
-L'option `--fichier chemin.csv` charge un autre fichier d'interventions que celui par défaut.
+Ouvrez ensuite http://localhost:3000/ (dans Codespaces, l'aperçu s'ouvre tout seul). Vous y trouvez
+le tableau de bord des interventions et, sur http://localhost:3000/exercices, les exercices atelier
+par atelier.
 
-## Voir le résultat dans un navigateur
+Chaque page est recalculée à chaque rechargement : demandez une modification à votre agent,
+rechargez, et regardez ce qui a changé. C'est le moyen le plus simple de vérifier son travail.
 
-`npm run web` démarre un petit serveur, puis ouvrez http://localhost:3000/?date=2026-11-24
-(dans Codespaces, l'aperçu s'ouvre tout seul). La page est recalculée à chaque rechargement :
-demandez une modification à votre agent, rechargez, et regardez ce qui a changé. C'est le moyen le
-plus simple de vérifier son travail d'un coup d'œil.
+Sur le tableau de bord, le champ « Date de situation » simule la date du jour (les données fictives
+sont figées au 24 novembre 2026) et le menu « Données » charge un autre fichier d'interventions.
 
-Les exercices se lisent aussi atelier par atelier : http://localhost:3000/exercices
+Les mêmes informations existent en ligne de commande, pour ceux qui préfèrent le terminal :
+`node src/cli.js liste`, `retards`, `affecter`, `residences`, `commentaires`, `export`, avec les
+options `--date 2026-11-24` et `--fichier chemin.csv`.
 
 ## Organisation
 
-- `src/cli.js` : ligne de commande, une branche par commande
 - `src/config.js` : paramètres métier (délais, priorités, charge maximale)
 - `src/dates.js` : calculs de dates
 - `src/depot/` : lecture des fichiers CSV (interventions, résidences, techniciens)
 - `src/metier/` : règles métier (retards, tri, affectation des techniciens)
-- `src/rapports/` : mise en forme des sorties : tableaux texte, tableau de bord HTML, export hérité de l'ancien outil
-- `src/web.js` : petit serveur web qui affiche le tableau de bord
+- `src/rapports/` : mise en forme : `page.js` (tableau de bord), `exercices.js` (page des exercices), export hérité de l'ancien outil
+- `src/cli.js` : la même application en ligne de commande
+- `src/web.js` : serveur web de l'application, une branche par adresse
+- `src/donnees.js` : chargement des jeux de données
 - `donnees/` : jeux de données fictifs
 - `docs/NOTES-HISTORIQUES.md` : notes laissées par l'équipe précédente
 - `tests/` : tests unitaires (lanceur de tests intégré à Node.js)

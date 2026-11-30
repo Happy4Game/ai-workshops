@@ -52,11 +52,13 @@ export function lireExercices(markdown) {
 function enLigne(texte) {
   return echapper(texte)
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-    .replace(/`(.+?)`/g, "<code>$1</code>");
+    .replace(/`(.+?)`/g, "<code>$1</code>")
+    // Les adresses de l'application deviennent des liens relatifs : ils marchent aussi dans Codespaces.
+    .replace(/http:\/\/localhost:3000(\/[^\s<)]*)/g, '<a href="$1" target="_blank">localhost:3000$1</a>');
 }
 
 // Les puces qui commencent par un de ces mots deviennent des lignes étiquetées.
-const ETIQUETTES = ["Reproduire", "Attendu", "Terminé quand", "Point d'attention"];
+const ETIQUETTES = ["Où regarder", "Constat", "Reproduire", "Attendu", "À livrer", "Terminé quand", "Point d'attention"];
 
 function puceVersHtml(texte) {
   const etiquette = ETIQUETTES.find((e) => texte.startsWith(`${e} : `));
@@ -104,6 +106,7 @@ const STYLE = `
   h1 { font-size: 22px; margin: 0; }
   .intro { color: var(--gris); margin: 4px 0 0; }
   .intro a { color: var(--gris); }
+  a { color: var(--accent); }
   nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 24px 0 32px; }
   nav button { font: inherit; text-align: left; padding: 12px 14px; border: 1px solid var(--filet); border-radius: 10px; background: #fff; cursor: pointer; color: var(--gris); }
   nav button strong { display: block; color: var(--encre); font-size: 15px; }
@@ -245,7 +248,7 @@ export function genererPageExercices(markdown) {
 <body>
 <main>
   <h1>Exercices des ateliers</h1>
-  <p class="intro">Un exercice par atelier suffit. Pour vérifier votre travail d'un coup d'œil, ouvrez le <a href="/?date=2026-11-24">tableau de bord</a>.</p>
+  <p class="intro">Un exercice par atelier suffit. Tout se constate et se vérifie à l'écran, dans le <a href="/">tableau de bord</a>.</p>
   <nav>${onglets}</nav>
   ${sections}
 </main>

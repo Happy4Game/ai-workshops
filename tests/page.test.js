@@ -21,3 +21,10 @@ test("les interventions clôturées ne sont pas listées", () => {
 test("le texte saisi par les locataires est échappé", () => {
   assert.equal(echapper('<b>"a" & b</b>'), "&lt;b&gt;&quot;a&quot; &amp; b&lt;/b&gt;");
 });
+
+test("la page propose de changer la date et les données", () => {
+  const sources = { principal: { libelle: "Interventions" }, export: { libelle: "Export du tableur" } };
+  const page = genererPage({ interventions: [], residences, techniciens, date: AUJOURD_HUI, source: "export", sources });
+  assert.match(page, /name="date" value="/);
+  assert.match(page, /<option value="export" selected>Export du tableur<\/option>/);
+});

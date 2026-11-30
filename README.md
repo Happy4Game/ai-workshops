@@ -1,21 +1,25 @@
-# Interventions : dépôt d'exercice de la formation « Coder avec l'IA »
+# Interventions : le projet de la formation « Coder avec l'IA »
 
-Application de suivi des demandes d'intervention technique d'un bailleur : résidences, lots,
-techniciens, délais de prise en charge. Toutes les données sont fictives : aucun nom de locataire,
-uniquement des références de lots et de techniciens.
+Un petit tableau de bord qui suit les demandes de dépannage des locataires d'un bailleur :
+résidences, techniciens, délais de prise en charge. C'est le projet sur lequel on travaille toute
+la journée. Toutes les données sont fictives.
 
-## Deux façons de travailler
+## Récupérer le projet
 
-**En ligne, sans rien installer.** Avec un compte GitHub, ouvrez le dépôt dans un environnement jetable :
+**Soit dans votre terminal.** Il vous faut git, Node.js 20 ou plus récent, et un agent de code.
+
+```
+git clone https://github.com/agence-awelty/ai-workshops.git
+cd ai-workshops
+```
+
+**Soit dans GitHub Codespaces**, sans rien installer. Il vous faut un compte GitHub.
 
 [![Ouvrir dans GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/agence-awelty/ai-workshops)
 
-Après une à deux minutes, vous obtenez un éditeur dans le navigateur, avec un terminal, Node.js et l'agent
-Mistral Vibe déjà installés. Lancez `vibe` dans le terminal et collez la clé fournie par le formateur.
-En fin de journée, supprimez l'environnement depuis github.com/codespaces.
-
-**Sur votre poste.** Il vous faut Node.js 20 ou plus récent, git et un agent de code. Aucune dépendance à
-installer, pas de `npm install`.
+Après une à deux minutes, vous obtenez un éditeur dans le navigateur, avec un terminal, Node.js et
+l'agent Mistral Vibe déjà installés. Lancez `vibe` dans le terminal et collez la clé fournie par le
+formateur. En fin de journée, supprimez l'environnement depuis github.com/codespaces.
 
 ## Démarrer
 
@@ -24,29 +28,45 @@ npm test      # lancer les tests
 npm start     # démarrer l'application
 ```
 
-Ouvrez ensuite http://localhost:3000/ (dans Codespaces, l'aperçu s'ouvre tout seul) : c'est le
-tableau de bord des interventions, une seule page. Elle est recalculée à chaque rechargement :
-demandez une modification à votre agent, rechargez, et regardez ce qui a changé.
+Ouvrez ensuite http://localhost:3000/ (dans Codespaces, l'aperçu s'ouvre tout seul). La page est
+recalculée à chaque rechargement : demandez une modification à votre agent, rechargez, et regardez
+ce qui a changé. Il n'y a aucune dépendance à installer, pas de `npm install`.
 
-Le déroulé des quatre ateliers est dans `ATELIERS.md`. Les tickets à traiter sont dans `TICKETS.md`.
-Pour les lire plus confortablement, ouvrez `exercices.html` dans votre navigateur : ce sont les mêmes
-contenus, atelier par atelier, avec les demandes à copier.
+## Les ateliers
 
-## Organisation
+| Atelier | Ce qu'on fait | La règle |
+|---|---|---|
+| 1. Découvrir | Faire connaissance avec le projet et préparer le contexte de l'agent | On ne modifie aucun code |
+| 2. Construire le harnais | Donner à l'agent de quoi vérifier son travail, et poser les garde-fous | On ne corrige toujours rien |
+| 3. Traiter les tickets | Un ticket au choix, jusqu'au bout | Un ticket fermé vaut mieux que trois entamés |
+| 4. Appliquer dans votre contexte | Un échange oral | Sans clavier |
 
-Cinq fichiers de code, pas de framework :
+Où trouver quoi :
+
+- `ATELIERS.md` : le déroulé des quatre ateliers, étape par étape, avec les demandes à donner à l'agent
+- `TICKETS.md` : les treize tickets de l'atelier 3
+- `exercices.html` : les mêmes contenus, plus confortables à lire. Ouvrez le fichier dans votre navigateur
+
+## Le code
+
+Cinq fichiers, pas de framework :
 
 - `src/serveur.js` : le serveur web
 - `src/donnees.js` : lecture des fichiers CSV
 - `src/regles.js` : les règles métier (retards, filtres, ordre d'affichage, proposition d'un technicien)
 - `src/page.js` : la page HTML du tableau de bord
 - `src/config.js` : les paramètres (délais, priorités, charge maximale)
+
+Et autour :
+
 - `donnees/` : les données fictives
 - `tests/` : les tests (lanceur intégré à Node.js)
-- `docs/NOTES-HISTORIQUES.md` : notes laissées par l'équipe précédente
+- `docs/NOTES-HISTORIQUES.md` : des notes laissées par l'équipe précédente, à lire avec prudence
 
-Committez à chaque étape qui fonctionne : c'est ce qui permet de revenir en arrière pendant les ateliers.
-Si vous êtes parti de l'archive zip plutôt que d'un clone, commencez par
-`git init && git add . && git commit -m "Version initiale"`.
+## Bon à savoir
 
-Ce dépôt ne contient volontairement pas de fichier `AGENTS.md` : vous l'écrirez pendant l'atelier 1.
+- Committez à chaque étape qui fonctionne : c'est ce qui permet de revenir en arrière.
+- Si vous êtes parti de l'archive zip plutôt que d'un clone, commencez par
+  `git init && git add . && git commit -m "Version initiale"`.
+- Il n'y a volontairement pas de fichier `AGENTS.md` : vous l'écrivez pendant l'atelier 1.
+- Tout se fait en local. Vous n'avez rien à pousser.

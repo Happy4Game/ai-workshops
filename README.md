@@ -28,7 +28,7 @@ Ouvrez ensuite http://localhost:3000/ (dans Codespaces, l'aperçu s'ouvre tout s
 tableau de bord des interventions, une seule page. Elle est recalculée à chaque rechargement :
 demandez une modification à votre agent, rechargez, et regardez ce qui a changé.
 
-Les exercices sont dans `TICKETS.md`, trois au choix par atelier.
+Le déroulé des quatre ateliers est dans `ATELIERS.md`. Les tickets à traiter sont dans `TICKETS.md`.
 
 ## Organisation
 
@@ -47,4 +47,4 @@ Committez à chaque étape qui fonctionne : c'est ce qui permet de revenir en ar
 Si vous êtes parti de l'archive zip plutôt que d'un clone, commencez par
 `git init && git add . && git commit -m "Version initiale"`.
 
-Ce dépôt ne contient volontairement pas de fichier `AGENTS.md` : vous l'écrirez pendant l'atelier 2.
+Ce dépôt ne contient volontairement pas de fichier `AGENTS.md` : vous l'écrirez pendant l'atelier 1.

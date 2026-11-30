@@ -17,6 +17,7 @@ const STYLE = `
   header { background: #1f2a44; color: #fff; padding: 20px 32px; }
   header h1 { margin: 0; font-size: 22px; }
   header p { margin: 4px 0 0; opacity: .75; font-size: 14px; }
+  header a { color: #fff; }
   main { padding: 24px 32px; max-width: 1200px; margin: 0 auto; }
   h2 { font-size: 16px; margin: 32px 0 12px; }
   .cartes { display: flex; gap: 16px; flex-wrap: wrap; }
@@ -88,7 +89,7 @@ export function genererPage({ interventions, residences, techniciens, date }) {
 <body>
 <header>
   <h1>Interventions : tableau de bord</h1>
-  <p>Situation au ${echapper(date)} · données fictives</p>
+  <p>Situation au ${echapper(date)} · données fictives · <a href="/exercices">Voir les exercices</a></p>
 </header>
 <main>
   <div class="cartes">

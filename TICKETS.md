@@ -16,6 +16,8 @@ Toutes les commandes s'exécutent à la racine du dépôt. `npm test` lance les 
 **Pour voir ce que vous faites** : lancez `npm run web` et ouvrez
 http://localhost:3000/?date=2026-11-24. Le tableau de bord se recalcule à chaque rechargement.
 Presque tous les défauts des exercices y sont visibles à l'œil nu, avant comme après correction.
+Cette liste d'exercices s'y lit aussi sous forme de cartes, avec un filtre par niveau :
+http://localhost:3000/exercices
 
 ---
 

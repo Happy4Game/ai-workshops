@@ -41,6 +41,8 @@ L'option `--fichier chemin.csv` charge un autre fichier d'interventions que celu
 demandez une modification à votre agent, rechargez, et regardez ce qui a changé. C'est le moyen le
 plus simple de vérifier son travail d'un coup d'œil.
 
+Les exercices s'affichent aussi en cartes, filtrables par niveau : http://localhost:3000/exercices
+
 ## Organisation
 
 - `src/cli.js` : ligne de commande, une branche par commande

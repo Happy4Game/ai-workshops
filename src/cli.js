@@ -1,4 +1,4 @@
-// Ligne de commande : node src/cli.js <commande> [--date AAAA-MM-JJ]
+// Ligne de commande : node src/cli.js <commande> [--date AAAA-MM-JJ] [--fichier chemin.csv]
 import { charger } from "./depot.js";
 import * as service from "./service.js";
 
@@ -8,12 +8,13 @@ const COMMANDES = ["liste", "retards", "export"];
 function main(argv) {
   const [commande, ...options] = argv;
   if (!COMMANDES.includes(commande)) {
-    console.error(`Usage : node src/cli.js <${COMMANDES.join("|")}> [--date AAAA-MM-JJ]`);
+    console.error(`Usage : node src/cli.js <${COMMANDES.join("|")}> [--date AAAA-MM-JJ] [--fichier chemin.csv]`);
     process.exit(1);
   }
   const iDate = options.indexOf("--date");
   const aujourdHui = iDate >= 0 ? options[iDate + 1] : new Date().toISOString().slice(0, 10);
-  const interventions = charger(FICHIER);
+  const iFichier = options.indexOf("--fichier");
+  const interventions = charger(iFichier >= 0 ? options[iFichier + 1] : FICHIER);
 
   if (commande === "liste") {
     for (const i of service.trierParPriorite(interventions)) {

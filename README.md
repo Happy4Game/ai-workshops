@@ -17,6 +17,7 @@ node src/cli.js export --date 2026-11-24      # export texte (code ancien)
 ```
 
 L'option `--date` simule la date du jour, pour obtenir des résultats reproductibles.
+L'option `--fichier chemin.csv` charge un autre fichier de données que celui par défaut.
 
 ## Organisation
 
@@ -25,7 +26,8 @@ L'option `--date` simule la date du jour, pour obtenir des résultats reproducti
 - `src/cli.js` : ligne de commande
 - `donnees/interventions.csv` : jeu de données fictif
 - `tests/` : tests unitaires (lanceur de tests intégré à Node.js)
-- `TICKETS.md` : les tickets à traiter pendant les ateliers
+- `donnees/export-tableur.csv` : le même jeu de données, exporté depuis un tableur (exercice 1.4)
+- `TICKETS.md` : les exercices des ateliers, plusieurs au choix pour chacun
 
 Committez à chaque étape qui fonctionne : c'est ce qui permet de revenir en arrière pendant les ateliers.
 Si vous êtes parti de l'archive zip plutôt que d'un clone, commencez par

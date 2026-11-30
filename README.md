@@ -3,9 +3,18 @@
 Petite application de suivi des demandes d'intervention technique d'un bailleur. Toutes les
 données sont fictives : aucun nom de locataire, uniquement des références de lots et de techniciens.
 
-## Prérequis
+## Deux façons de travailler
 
-Node.js 20 ou plus récent. Aucune dépendance à installer, pas de `npm install`.
+**En ligne, sans rien installer.** Avec un compte GitHub, ouvrez le dépôt dans un environnement jetable :
+
+[![Ouvrir dans GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/agence-awelty/ai-workshops)
+
+Après une à deux minutes, vous obtenez un éditeur dans le navigateur, avec un terminal, Node.js et l'agent
+Mistral Vibe déjà installés. Lancez `vibe` dans le terminal et collez la clé fournie par le formateur.
+En fin de journée, supprimez l'environnement depuis github.com/codespaces.
+
+**Sur votre poste.** Il vous faut Node.js 20 ou plus récent, git et un agent de code. Aucune dépendance à
+installer, pas de `npm install`.
 
 ## Commandes
 

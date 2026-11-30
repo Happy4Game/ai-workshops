@@ -1,0 +1,13 @@
+{
+  "name": "Atelier Coder avec l'IA",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "bash .devcontainer/installer.sh",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "workbench.startupEditor": "readme",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}

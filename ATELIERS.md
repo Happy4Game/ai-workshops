@@ -12,7 +12,8 @@ pourquoi vous faites confiance au résultat**. On y va en quatre temps.
 - **Atelier 3, produire.** On traite les tickets, à fond.
 - **Atelier 4, transposer.** Sans clavier : comment appliquer tout cela dans votre contexte ?
 
-Ce document existe aussi en version à l'écran : ouvrez `exercices.html` dans votre navigateur.
+Ce document existe aussi en version à l'écran : lancez `npm start` et ouvrez
+http://localhost:3000/exercices
 
 Pour démarrer : `npm test`, puis `npm start`, et ouvrez http://localhost:3000/ dans votre
 navigateur. La page se recalcule à chaque rechargement.

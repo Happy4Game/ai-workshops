@@ -28,7 +28,8 @@ npm test      # lancer les tests
 npm start     # démarrer l'application
 ```
 
-Ouvrez ensuite http://localhost:3000/ (dans Codespaces, l'aperçu s'ouvre tout seul). La page est
+Ouvrez ensuite http://localhost:3000/ (dans Codespaces, l'aperçu s'ouvre tout seul) : c'est le tableau
+de bord. Les exercices sont sur http://localhost:3000/exercices , ou par le lien en haut de la page. La page est
 recalculée à chaque rechargement : demandez une modification à votre agent, rechargez, et regardez
 ce qui a changé. Il n'y a aucune dépendance à installer, pas de `npm install`.
 
@@ -45,13 +46,13 @@ Où trouver quoi :
 
 - `ATELIERS.md` : le déroulé des quatre ateliers, étape par étape, avec les demandes à donner à l'agent
 - `TICKETS.md` : les treize tickets de l'atelier 3
-- `exercices.html` : les mêmes contenus, plus confortables à lire. Ouvrez le fichier dans votre navigateur
+- `exercices.html` : les mêmes contenus, plus confortables à lire, sur http://localhost:3000/exercices
 
 ## Le code
 
 Cinq fichiers, pas de framework :
 
-- `src/serveur.js` : le serveur web
+- `src/serveur.js` : le serveur web (le tableau de bord, et la page des exercices)
 - `src/donnees.js` : lecture des fichiers CSV
 - `src/regles.js` : les règles métier (retards, filtres, ordre d'affichage, proposition d'un technicien)
 - `src/page.js` : la page HTML du tableau de bord

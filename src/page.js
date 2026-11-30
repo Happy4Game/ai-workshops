@@ -31,6 +31,7 @@ const STYLE = `
   header div { max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
   header h1 { margin: 0; font-size: 20px; }
   header p { margin: 0; color: var(--gris); }
+  header a { margin-left: auto; color: var(--accent); font-weight: 600; text-decoration: none; }
   main { max-width: 1240px; margin: 0 auto; padding: 24px 32px 64px; }
 
   .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
@@ -135,6 +136,7 @@ export function genererPage({ interventions, residences, techniciens }, date, fi
 <header><div>
   <h1>Interventions</h1>
   <p>Situation au ${echapper(dateEnClair(date))} · données fictives</p>
+  <a href="/exercices">Exercices de la formation</a>
 </div></header>
 <main>
   <div class="cartes">

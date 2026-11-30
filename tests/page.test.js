@@ -15,3 +15,7 @@ test("la page affiche les interventions en cours, pas les clôturées", () => {
 test("le texte saisi par les locataires est échappé", () => {
   assert.equal(echapper('<b>"a" & b</b>'), "&lt;b&gt;&quot;a&quot; &amp; b&lt;/b&gt;");
 });
+
+test("la page renvoie vers les exercices", () => {
+  assert.match(genererPage(chargerDonnees(), "2026-11-24"), /href="\/exercices"/);
+});

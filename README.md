@@ -27,10 +27,19 @@ node src/cli.js affecter --date 2026-11-24       # technicien proposé pour chaq
 node src/cli.js residences                       # les résidences et leurs interventions en cours
 node src/cli.js commentaires                     # commentaires des locataires sur les interventions en cours
 node src/cli.js export --date 2026-11-24         # export texte (code ancien)
+node src/cli.js page --date 2026-11-24           # écrit le tableau de bord dans sortie/tableau-de-bord.html
+npm run web                                      # sert le tableau de bord sur http://localhost:3000
 ```
 
 L'option `--date` simule la date du jour, pour obtenir des résultats reproductibles.
 L'option `--fichier chemin.csv` charge un autre fichier d'interventions que celui par défaut.
+
+## Voir le résultat dans un navigateur
+
+`npm run web` démarre un petit serveur, puis ouvrez http://localhost:3000/?date=2026-11-24
+(dans Codespaces, l'aperçu s'ouvre tout seul). La page est recalculée à chaque rechargement :
+demandez une modification à votre agent, rechargez, et regardez ce qui a changé. C'est le moyen le
+plus simple de vérifier son travail d'un coup d'œil.
 
 ## Organisation
 
@@ -39,7 +48,8 @@ L'option `--fichier chemin.csv` charge un autre fichier d'interventions que celu
 - `src/dates.js` : calculs de dates
 - `src/depot/` : lecture des fichiers CSV (interventions, résidences, techniciens)
 - `src/metier/` : règles métier (retards, tri, affectation des techniciens)
-- `src/rapports/` : mise en forme des sorties, dont l'export texte hérité de l'ancien outil
+- `src/rapports/` : mise en forme des sorties : tableaux texte, tableau de bord HTML, export hérité de l'ancien outil
+- `src/web.js` : petit serveur web qui affiche le tableau de bord
 - `donnees/` : jeux de données fictifs
 - `docs/NOTES-HISTORIQUES.md` : notes laissées par l'équipe précédente
 - `tests/` : tests unitaires (lanceur de tests intégré à Node.js)

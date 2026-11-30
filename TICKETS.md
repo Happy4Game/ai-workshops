@@ -13,6 +13,10 @@ Repères :
 Toutes les commandes s'exécutent à la racine du dépôt. `npm test` lance les tests. Ajoutez
 `--date 2026-11-24` aux commandes pour obtenir les mêmes résultats que dans les énoncés.
 
+**Pour voir ce que vous faites** : lancez `npm run web` et ouvrez
+http://localhost:3000/?date=2026-11-24. Le tableau de bord se recalcule à chaque rechargement.
+Presque tous les défauts des exercices y sont visibles à l'œil nu, avant comme après correction.
+
 ---
 
 ## Atelier 1 : découvrir un dépôt inconnu
@@ -120,7 +124,13 @@ Ajouter `--secteur nord` et `--agence "Agence du Sud"` aux commandes `liste`, `r
 `affecter`. À décider avec l'agent pendant le plan : que faire des interventions dont la résidence
 est inconnue ?
 
-**2.7 Une sortie lisible par une autre application (niveau 3).** Toutes les commandes acceptent
+**2.7 Améliorer le tableau de bord (niveau 1, sans code).** Sans rien écrire vous-même, faites
+évoluer la page web par l'agent : un filtre par résidence, un graphique des interventions par
+catégorie, une mise en évidence des urgences. Une demande à la fois, en rechargeant la page entre
+chaque. Terminé quand trois évolutions sont livrées, et que vous avez refusé au moins une
+proposition de l'agent en sachant pourquoi.
+
+**2.8 Une sortie lisible par une autre application (niveau 3).** Toutes les commandes acceptent
 `--json` et produisent une sortie JSON stable, documentée, sans casser l'affichage actuel. Le plan
 doit être découpé en au moins trois étapes committées séparément.
 

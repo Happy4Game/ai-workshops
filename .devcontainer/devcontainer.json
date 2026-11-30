@@ -9,5 +9,14 @@
         "terminal.integrated.defaultProfile.linux": "bash"
       }
     }
+  },
+  "forwardPorts": [
+    3000
+  ],
+  "portsAttributes": {
+    "3000": {
+      "label": "Tableau de bord",
+      "onAutoForward": "openPreview"
+    }
   }
 }

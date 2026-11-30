@@ -1,18 +1,16 @@
 // Ligne de commande : node src/cli.js <commande> [--date AAAA-MM-JJ] [--fichier chemin.csv]
-import { fileURLToPath } from "node:url";
+import { mkdirSync, writeFileSync } from "node:fs";
 
 import { aujourdHui } from "./dates.js";
-import { chargerInterventions } from "./depot/interventions.js";
-import { chargerResidences } from "./depot/residences.js";
-import { chargerTechniciens } from "./depot/techniciens.js";
+import { chargerTout } from "./donnees.js";
 import { proposerTechnicien } from "./metier/affectation.js";
 import { ageEnJours, enRetard } from "./metier/retards.js";
 import { trierParPriorite } from "./metier/tri.js";
 import { exp } from "./rapports/export.js";
+import { genererPage } from "./rapports/page.js";
 import { tableau } from "./rapports/tableau.js";
 
-const donnee = (nom) => fileURLToPath(new URL(`../donnees/${nom}`, import.meta.url));
-const COMMANDES = ["liste", "retards", "affecter", "residences", "commentaires", "export"];
+const COMMANDES = ["liste", "retards", "affecter", "residences", "commentaires", "page", "export"];
 
 function option(options, nom) {
   const i = options.indexOf(nom);
@@ -26,9 +24,7 @@ function main(argv) {
     process.exit(1);
   }
   const date = option(options, "--date") ?? aujourdHui();
-  const interventions = chargerInterventions(option(options, "--fichier") ?? donnee("interventions.csv"));
-  const residences = chargerResidences(donnee("residences.csv"));
-  const techniciens = chargerTechniciens(donnee("techniciens.csv"));
+  const { interventions, residences, techniciens } = chargerTout(option(options, "--fichier"));
   const nomResidence = (i) => residences.get(i.residence)?.nom;
 
   if (commande === "liste") {
@@ -55,6 +51,10 @@ function main(argv) {
   } else if (commande === "commentaires") {
     const enCours = trierParPriorite(interventions.filter((i) => i.statut !== "cloturee"));
     console.log(tableau(enCours.map((i) => [i.reference, i.priorite, i.commentaire || "(aucun commentaire)"])));
+  } else if (commande === "page") {
+    mkdirSync("sortie", { recursive: true });
+    writeFileSync("sortie/tableau-de-bord.html", genererPage({ interventions, residences, techniciens, date }));
+    console.log("Page écrite dans sortie/tableau-de-bord.html");
   } else if (commande === "export") {
     process.stdout.write(exp(interventions, date, 1));
   }

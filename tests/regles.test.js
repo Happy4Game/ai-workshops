@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { chargeParTechnicien, estEnRetard, proposerTechnicien, trierParPriorite } from "../src/regles.js";
+import { chargeParTechnicien, estEnRetard, filtrer, proposerTechnicien, trierParPriorite } from "../src/regles.js";
 
 const AUJOURD_HUI = "2026-11-24";
 
@@ -44,6 +44,25 @@ test("les urgentes sont triées en premier", () => {
 test("à priorité égale, la plus ancienne passe en premier", () => {
   const liste = [intervention({ reference: "B", creee: "2026-11-20" }), intervention({ reference: "A", creee: "2026-11-10" })];
   assert.deepEqual(trierParPriorite(liste).map((i) => i.reference), ["A", "B"]);
+});
+
+test("sans filtre, toutes les interventions sont gardées", () => {
+  assert.equal(filtrer([intervention(), intervention({ priorite: "basse" })], {}, AUJOURD_HUI).length, 2);
+});
+
+test("les filtres se combinent", () => {
+  const liste = [
+    intervention({ reference: "A", priorite: "basse", statut: "planifiee" }),
+    intervention({ reference: "B", priorite: "basse" }),
+    intervention({ reference: "C", statut: "planifiee" }),
+  ];
+  const filtres = { priorite: "basse", statut: "planifiee" };
+  assert.deepEqual(filtrer(liste, filtres, AUJOURD_HUI).map((i) => i.reference), ["A"]);
+});
+
+test("le filtre « en retard » ne garde que les retards", () => {
+  const liste = [intervention({ reference: "A", creee: "2026-11-01" }), intervention({ reference: "B" })];
+  assert.deepEqual(filtrer(liste, { retard: true }, AUJOURD_HUI).map((i) => i.reference), ["A"]);
 });
 
 test("la charge compte les interventions planifiées", () => {

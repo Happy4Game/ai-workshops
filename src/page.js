@@ -1,6 +1,6 @@
 // La page du tableau de bord : du HTML généré à partir des données, sans dépendance.
-import { CHARGE_MAX } from "./config.js";
-import { ageEnJours, chargeParTechnicien, estEnRetard, proposerTechnicien, trierParPriorite } from "./regles.js";
+import { CHARGE_MAX, PRIORITES } from "./config.js";
+import { ageEnJours, chargeParTechnicien, estEnRetard, filtrer, proposerTechnicien, trierParPriorite } from "./regles.js";
 
 export function echapper(texte) {
   return String(texte)
@@ -11,6 +11,13 @@ export function echapper(texte) {
 }
 
 const STATUTS = { ouverte: "Ouverte", planifiee: "Planifiée", cloturee: "Clôturée" };
+
+// Un menu déroulant de la barre de filtres. « choix » associe chaque valeur à son libellé.
+function menu(nom, libelle, tous, choix, valeur) {
+  const options = Object.entries(choix).map(([v, l]) =>
+    `<option value="${echapper(v)}"${v === valeur ? " selected" : ""}>${echapper(l)}</option>`).join("");
+  return `<label>${echapper(libelle)}<select name="${nom}"><option value="">${echapper(tous)}</option>${options}</select></label>`;
+}
 
 function dateEnClair(date) {
   return new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -55,6 +62,15 @@ const STYLE = `
   .retard { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--rouge-clair); color: var(--rouge); }
   .propose { color: var(--gris); font-style: italic; }
 
+  .filtres { display: flex; align-items: end; gap: 16px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--filet); background: #fafbfc; }
+  .filtres label { display: grid; gap: 4px; font-size: 12px; font-weight: 600; color: var(--gris); }
+  .filtres select, .filtres button { font: inherit; font-size: 14px; padding: 7px 12px; border: 1px solid #cfd3dc; border-radius: 8px; background: #fff; color: var(--encre); }
+  .filtres button { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; cursor: pointer; }
+  .filtres .case { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 400; color: var(--encre); padding-bottom: 8px; }
+  .filtres a { color: var(--gris); padding-bottom: 8px; }
+  .filtres .resultat { margin-left: auto; color: var(--gris); padding-bottom: 8px; }
+  .vide { text-align: center; color: var(--gris); padding: 32px; }
+
   .barre { display: inline-block; vertical-align: middle; width: 140px; height: 8px; margin-right: 10px; border-radius: 4px; background: #eceef2; overflow: hidden; }
   .barre span { display: block; height: 100%; background: var(--accent); }
   .barre .plein { background: var(--rouge); }
@@ -64,13 +80,14 @@ function carte(nombre, libelle, alerte = false) {
   return `<div class="carte${alerte ? " alerte" : ""}"><div class="nombre">${nombre}</div><div class="libelle">${echapper(libelle)}</div></div>`;
 }
 
-export function genererPage({ interventions, residences, techniciens }, date) {
+export function genererPage({ interventions, residences, techniciens }, date, filtres = {}) {
   const enCours = interventions.filter((i) => i.statut !== "cloturee");
   const retards = enCours.filter((i) => estEnRetard(i, date));
   const aAffecter = enCours.filter((i) => i.statut === "ouverte" && !i.technicien);
   const charge = chargeParTechnicien(interventions);
 
-  const lignesInterventions = trierParPriorite(enCours).map((i) => {
+  const affichees = filtrer(enCours, filtres, date);
+  const lignesInterventions = trierParPriorite(affichees).map((i) => {
     const enRetard = estEnRetard(i, date);
     const propose = i.technicien ? null : proposerTechnicien(i, { techniciens, interventions, residences });
     const technicien = i.technicien
@@ -129,10 +146,18 @@ export function genererPage({ interventions, residences, techniciens }, date) {
 
   <section>
     <h2>Interventions en cours</h2>
+    <form class="filtres" method="get" action="/">
+      ${menu("priorite", "Priorité", "Toutes", Object.fromEntries(PRIORITES.map((p) => [p, p])), filtres.priorite)}
+      ${menu("statut", "Statut", "Tous", { ouverte: STATUTS.ouverte, planifiee: STATUTS.planifiee }, filtres.statut)}
+      <label class="case"><input type="checkbox" name="retard" value="oui"${filtres.retard ? " checked" : ""}> En retard uniquement</label>
+      <button type="submit">Filtrer</button>
+      <a href="/">Tout afficher</a>
+      <span class="resultat">${affichees.length} sur ${enCours.length}</span>
+    </form>
     <div class="defilement"><table>
       <thead><tr><th>Référence</th><th>Priorité</th><th>Statut</th><th>Résidence</th><th>Demande</th><th>Ancienneté</th><th>Technicien</th></tr></thead>
       <tbody>
-      ${lignesInterventions}
+      ${lignesInterventions || '<tr><td colspan="7" class="vide">Aucune intervention ne correspond à ces filtres.</td></tr>'}
       </tbody>
     </table></div>
   </section>

@@ -16,7 +16,12 @@ createServer((requete, reponse) => {
     return;
   }
   reponse.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-  reponse.end(genererPage(chargerDonnees(), DATE_DU_JOUR));
+  const filtres = {
+    priorite: url.searchParams.get("priorite"),
+    statut: url.searchParams.get("statut"),
+    retard: url.searchParams.get("retard") === "oui",
+  };
+  reponse.end(genererPage(chargerDonnees(), DATE_DU_JOUR, filtres));
 }).listen(PORT, () => {
   console.log(`Application démarrée : http://localhost:${PORT}/`);
 });

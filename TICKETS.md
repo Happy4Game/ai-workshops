@@ -28,9 +28,9 @@ Signalement de l'agence : « Deux interventions urgentes, INT-0003 et INT-0006, 
 plusieurs jours. Sur le tableau de bord elles sont tout en bas de la liste, avec une étiquette
 grise, et jamais marquées en retard. INT-0001, elle, s'affiche bien. »
 
-- Où regarder : les deux dernières lignes du tableau « Interventions en cours ».
+- Où regarder : les deux dernières lignes du tableau « Interventions en cours ». Filtrez aussi sur la priorité « urgente » : il en manque deux.
 - Attendu : toute intervention urgente non clôturée de plus d'un jour est en tête de liste, avec l'étiquette rouge et la mention « en retard ».
-- Terminé quand : les trois urgences sont affichées de la même façon, le compteur « en retard » est passé de 10 à 12, et un test couvre le cas.
+- Terminé quand : les trois urgences sont affichées de la même façon, le filtre « urgente » en affiche quatre, le compteur « en retard » est passé de 10 à 12, et un test couvre le cas.
 
 ### 1.2 Cartographier le dépôt (niveau 1, sans code)
 
@@ -77,9 +77,9 @@ Objectif commun, quel que soit l'exercice :
 
 Les chargés de secteur veulent ne voir que leur résidence.
 
-- À livrer : un menu « Résidence » en haut du tableau de bord, qui filtre le tableau des interventions et les compteurs. Le filtre est dans l'adresse (`?residence=RES-02`) pour pouvoir envoyer le lien à un collègue.
+- À livrer : un menu « Résidence » dans la barre de filtres, qui se combine avec les filtres existants. Comme eux, il est dans l'adresse (`?residence=RES-02`) pour pouvoir envoyer le lien à un collègue.
 - À livrer : dans le tableau « Par résidence », chaque nom de résidence est un lien vers la page filtrée.
-- Terminé quand : http://localhost:3000/?residence=RES-02 n'affiche que Saint-Leu, les tests existants passent, et de nouveaux tests couvrent le filtre.
+- Terminé quand : http://localhost:3000/?residence=RES-02 n'affiche que Saint-Leu, http://localhost:3000/?residence=RES-02&retard=oui combine les deux filtres, les tests existants passent, et de nouveaux tests couvrent le filtre.
 
 ### 2.2 Maquetter et spécifier, sans implémenter (niveau 1, sans code)
 
@@ -109,17 +109,25 @@ une page de détail, par exemple http://localhost:3000/intervention/INT-0003 : t
 informations, le nom de la résidence, l'ancienneté, le retard éventuel, et un lien de retour. Une
 référence inconnue donne une page d'erreur claire.
 
-**2.5 Un graphique par catégorie (niveau 2).** Ajouter au tableau de bord un graphique en barres
+**2.5 Filtrer par technicien (niveau 1).** Ajouter à la barre de filtres un menu « Technicien »,
+avec un choix « Non affectée ». Demandez à l'agent de suivre exactement la façon de faire des
+filtres existants, puis vérifiez dans la diff qu'il l'a fait.
+
+**2.6 Les compteurs suivent les filtres (niveau 2).** Aujourd'hui, les quatre compteurs du haut de
+page ne bougent pas quand on filtre. Est-ce un défaut ou un choix ? Tranchez avec l'agent pendant
+le plan, écrivez la règle retenue dans `AGENTS.md`, puis faites-la appliquer.
+
+**2.7 Un graphique par catégorie (niveau 2).** Ajouter au tableau de bord un graphique en barres
 du nombre d'interventions en cours par catégorie (plomberie, chauffage...), sans bibliothèque
 externe. À décider pendant le plan : barres en HTML et CSS, ou en SVG ?
 
-**2.6 Refaire l'habillage (niveau 1, sans code).** Sans rien écrire vous-même, faites améliorer
+**2.8 Refaire l'habillage (niveau 1, sans code).** Sans rien écrire vous-même, faites améliorer
 l'apparence du tableau de bord par l'agent : lisible sur un téléphone, urgences mises en évidence,
 mode sombre. Une demande à la fois, en rechargeant la page entre chaque. Terminé quand trois
 évolutions sont livrées, et que vous avez refusé au moins une proposition de l'agent en sachant
 pourquoi.
 
-**2.7 Affecter un technicien depuis la page (niveau 3).** Sur chaque intervention non affectée, un
+**2.9 Affecter un technicien depuis la page (niveau 3).** Sur chaque intervention non affectée, un
 bouton « Affecter » attribue le technicien proposé et l'enregistre dans le fichier CSV. C'est la
 première fois que l'application écrit des données : le plan doit être découpé en au moins trois
 étapes committées séparément.

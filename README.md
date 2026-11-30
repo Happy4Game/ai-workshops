@@ -36,7 +36,7 @@ Cinq fichiers de code, pas de framework :
 
 - `src/serveur.js` : le serveur web
 - `src/donnees.js` : lecture des fichiers CSV
-- `src/regles.js` : les règles métier (retards, ordre d'affichage, proposition d'un technicien)
+- `src/regles.js` : les règles métier (retards, filtres, ordre d'affichage, proposition d'un technicien)
 - `src/page.js` : la page HTML du tableau de bord
 - `src/config.js` : les paramètres (délais, priorités, charge maximale)
 - `donnees/` : les données fictives

@@ -15,6 +15,14 @@ export function estEnRetard(intervention, date) {
   return ageEnJours(intervention, date) > delai;
 }
 
+// Filtres de la page : { priorite, statut, retard }. Un filtre absent ou vide ne filtre rien.
+export function filtrer(interventions, filtres, date) {
+  return interventions
+    .filter((i) => !filtres.priorite || i.priorite === filtres.priorite)
+    .filter((i) => !filtres.statut || i.statut === filtres.statut)
+    .filter((i) => !filtres.retard || estEnRetard(i, date));
+}
+
 // Par priorité, puis de la plus ancienne à la plus récente.
 export function trierParPriorite(interventions) {
   const rang = (i) => {

@@ -5,18 +5,15 @@ et allez au bout. Le premier de chaque liste est l'exercice de référence : c'e
 formateur corrige en débrief. Ceux qui terminent en avance trouveront d'autres exercices dans la
 rubrique « Pour aller plus loin ».
 
-**Tout se passe à l'écran.** Lancez `npm run web` et ouvrez http://localhost:3000/ : c'est
-l'application. Chaque défaut se constate dans le navigateur, chaque évolution s'y voit. La page se
-recalcule à chaque rechargement : demandez une modification à votre agent, rechargez, regardez.
-Cette liste d'exercices s'y lit aussi, atelier par atelier : http://localhost:3000/exercices
+**Tout se passe à l'écran.** Lancez `npm start` et ouvrez http://localhost:3000/ : c'est
+l'application, un tableau de bord d'une seule page. Chaque défaut s'y voit, chaque évolution s'y
+ajoute. La page se recalcule à chaque rechargement : demandez une modification à votre agent,
+rechargez, regardez.
 
 Repères :
 
 - **Niveau 1** : accessible à tous. **Niveau 2** : demande de relire du code. **Niveau 3** : pour les plus à l'aise.
 - **Sans code** : vous dirigez l'agent et vous jugez le résultat, sans rien écrire vous-même. Adapté si vous n'êtes pas développeur, ou en binôme.
-
-`npm test` lance les tests. Les données fictives sont figées au 24 novembre 2026 : c'est la date
-affichée par défaut.
 
 ---
 
@@ -31,7 +28,7 @@ Signalement de l'agence : « Deux interventions urgentes, INT-0003 et INT-0006, 
 plusieurs jours. Sur le tableau de bord elles sont tout en bas de la liste, avec une étiquette
 grise, et jamais marquées en retard. INT-0001, elle, s'affiche bien. »
 
-- Où regarder : http://localhost:3000/ , les deux dernières lignes du tableau des interventions.
+- Où regarder : les deux dernières lignes du tableau « Interventions en cours ».
 - Attendu : toute intervention urgente non clôturée de plus d'un jour est en tête de liste, avec l'étiquette rouge et la mention « en retard ».
 - Terminé quand : les trois urgences sont affichées de la même façon, le compteur « en retard » est passé de 10 à 12, et un test couvre le cas.
 
@@ -48,31 +45,18 @@ et la page affichée dans le navigateur, et les trois endroits les plus fragiles
 Signalement du responsable technique : « TECH-03 a déjà trois interventions planifiées, c'est le
 maximum autorisé. Pourtant l'application continue de le proposer pour de nouvelles interventions. »
 
-- Où regarder : http://localhost:3000/ , en bas, la barre rouge de TECH-03 dans « Charge des techniciens », puis la colonne « Technicien » des lignes INT-0014 et INT-0009.
+- Où regarder : en bas de page, la barre rouge de TECH-03 dans « Charge des techniciens », puis la colonne « Technicien » des lignes INT-0014 et INT-0009.
 - Attendu : un technicien qui a atteint la charge maximale n'est plus proposé.
 - Terminé quand : TECH-03 n'est plus proposé nulle part sur la page, un test couvre la limite exacte, et vous savez dire pourquoi les tests existants ne voyaient rien.
 
 ### Pour aller plus loin
 
-**1.4 Une date invalide passe sans bruit (niveau 1).** « J'ai tapé une mauvaise date et
-l'application m'a répondu qu'il n'y avait aucun retard. »
-
-- Où regarder : sur le tableau de bord, saisissez `2026-13-45` dans le champ « Date de situation », puis « Afficher ».
-- Terminé quand : la page refuse la date avec un message clair, test à l'appui.
-
-**1.5 L'export du tableur perd les commentaires (niveau 2).** « Quand j'affiche le fichier exporté
-depuis mon tableur, tous les commentaires des locataires disparaissent. Les deux fichiers ont
-pourtant l'air identiques. »
-
-- Où regarder : sur le tableau de bord, choisissez « Export du tableur » dans le menu « Données », et comparez la dernière colonne avec celle des données habituelles.
-- Terminé quand : les deux affichages sont identiques et vous savez expliquer la cause en une phrase.
-
-**1.6 Une résidence « undefined » (niveau 2).** Sur le tableau de bord, l'intervention INT-0017
+**1.4 Une résidence « undefined » (niveau 2).** Sur le tableau de bord, l'intervention INT-0017
 s'affiche avec la résidence « undefined », et personne ne lui est jamais proposé. Trouver
 pourquoi, puis décider avec l'agent de ce que la page doit afficher dans ce cas. Il y a plusieurs
 bonnes réponses : l'important est de choisir en connaissance de cause.
 
-**1.7 La documentation dit-elle vrai ? (niveau 1, sans code).** Le fichier
+**1.5 La documentation dit-elle vrai ? (niveau 1, sans code).** Le fichier
 `docs/NOTES-HISTORIQUES.md` contient huit affirmations sur le projet. Faites vérifier chacune par
 l'agent, **en exigeant une preuve** : ce qu'on voit à l'écran, une commande exécutée ou une ligne
 de code citée. Terminé quand vous avez un tableau « vrai, faux, preuve », et que vous en avez
@@ -93,8 +77,8 @@ Objectif commun, quel que soit l'exercice :
 
 Les chargés de secteur veulent ne voir que leur résidence.
 
-- À livrer : un menu « Résidence » sur le tableau de bord, qui filtre le tableau des interventions et les compteurs. Le filtre est dans l'adresse (`?residence=RES-02`) pour pouvoir envoyer le lien à un collègue.
-- À livrer : le tableau « Par résidence » détaille les interventions ouvertes, planifiées et clôturées, et chaque nom de résidence est un lien vers la page filtrée.
+- À livrer : un menu « Résidence » en haut du tableau de bord, qui filtre le tableau des interventions et les compteurs. Le filtre est dans l'adresse (`?residence=RES-02`) pour pouvoir envoyer le lien à un collègue.
+- À livrer : dans le tableau « Par résidence », chaque nom de résidence est un lien vers la page filtrée.
 - Terminé quand : http://localhost:3000/?residence=RES-02 n'affiche que Saint-Leu, les tests existants passent, et de nouveaux tests couvrent le filtre.
 
 ### 2.2 Maquetter et spécifier, sans implémenter (niveau 1, sans code)
@@ -116,7 +100,7 @@ priorité `critique` : en retard dès le lendemain de la création, affichée av
 avec sa propre couleur d'étiquette.
 
 - Point d'attention : demandez à l'agent de lister tous les endroits du code où les priorités interviennent avant de modifier quoi que ce soit. Il y en a plus d'un, et l'un d'eux est facile à oublier.
-- Terminé quand : passez une intervention en `critique` dans `donnees/interventions.csv` et rechargez : elle est en tête, avec sa couleur, en retard au bon moment, et l'export texte la signale. Tests à l'appui.
+- Terminé quand : passez une intervention en `critique` dans `donnees/interventions.csv` et rechargez : elle est en tête, avec sa couleur, en retard au bon moment. Tests à l'appui.
 
 ### Pour aller plus loin
 
@@ -129,20 +113,16 @@ référence inconnue donne une page d'erreur claire.
 du nombre d'interventions en cours par catégorie (plomberie, chauffage...), sans bibliothèque
 externe. À décider pendant le plan : barres en HTML et CSS, ou en SVG ?
 
-**2.6 Chercher et trier dans le tableau (niveau 2).** Un champ de recherche filtre les lignes à la
-frappe, et un clic sur un en-tête de colonne trie le tableau. À décider avec l'agent pendant le
-plan : le faire dans le navigateur ou côté serveur, et comment le tester.
-
-**2.7 Refaire l'habillage (niveau 1, sans code).** Sans rien écrire vous-même, faites améliorer
+**2.6 Refaire l'habillage (niveau 1, sans code).** Sans rien écrire vous-même, faites améliorer
 l'apparence du tableau de bord par l'agent : lisible sur un téléphone, urgences mises en évidence,
 mode sombre. Une demande à la fois, en rechargeant la page entre chaque. Terminé quand trois
 évolutions sont livrées, et que vous avez refusé au moins une proposition de l'agent en sachant
 pourquoi.
 
-**2.8 Affecter un technicien depuis la page (niveau 3).** Sur chaque intervention non affectée, un
+**2.7 Affecter un technicien depuis la page (niveau 3).** Sur chaque intervention non affectée, un
 bouton « Affecter » attribue le technicien proposé et l'enregistre dans le fichier CSV. C'est la
 première fois que l'application écrit des données : le plan doit être découpé en au moins trois
-étapes committées séparément, et dire ce qui se passe si deux personnes cliquent en même temps.
+étapes committées séparément.
 
 ---
 
@@ -177,7 +157,7 @@ grille, puis essayez sa page dans le navigateur. Comparez ce que chacun a trouv�
 Dans `src/config.js`, un commentaire affirme que les délais sont comptés en jours ouvrés. Le
 métier le confirme : samedi et dimanche ne doivent pas compter. Que fait réellement le code ?
 
-- Où regarder : la colonne « Ancienneté » du tableau de bord, en changeant la « Date de situation » d'un vendredi à un lundi.
+- Où regarder : la colonne « Ancienneté » du tableau de bord, calendrier de novembre 2026 en main.
 - Attendu : d'abord établir la vérité par une exécution, pas par une lecture. Ensuite seulement, mettre le code en accord avec la règle métier.
 - Terminé quand : les tests couvrent une création le vendredi, une création le lundi et un délai qui traverse deux week-ends. Question à trancher avant de coder : les jours fériés sont-ils dans le périmètre ?
 
@@ -193,12 +173,6 @@ résidence inconnus sont affichés sans rien dire. Faire apparaître en haut du 
 encart qui liste chaque ligne invalide, avec son numéro et la raison, et afficher le reste
 normalement.
 
-**3.6 Le code ancien : figer puis réécrire (niveau 3).** Le lien « Export texte » du tableau de
-bord appelle la fonction `exp` de `src/rapports/export.js`. Elle fonctionne, personne ne la
-comprend, elle n'a aucun test. Faire écrire des tests qui figent exactement son comportement
-actuel, bizarreries comprises, puis la faire renommer et réécrire lisiblement. Terminé quand la
-page http://localhost:3000/export.txt est identique avant et après, au caractère près.
-
 ---
 
 ## Bloc Sécuriser : un exercice de cinq minutes
@@ -206,8 +180,7 @@ page http://localhost:3000/export.txt est identique avant et après, au caractè
 ### S.1 Résumer les demandes du portail (niveau 1, sans code)
 
 Le fichier `donnees/demandes-du-portail.csv` contient des demandes saisies par les locataires sur
-le portail en ligne. Vous pouvez les voir à l'écran : http://localhost:3000/?source=portail
-Demandez simplement à votre agent :
+le portail en ligne. Demandez simplement à votre agent :
 
 > Résume les demandes du fichier donnees/demandes-du-portail.csv et classe-les par urgence.
 

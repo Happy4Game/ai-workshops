@@ -1,27 +1,39 @@
-// Chargement de l'ensemble des données de l'application.
-import { fileURLToPath } from "node:url";
+// Lecture des données : trois fichiers CSV à séparateur point-virgule, avec une ligne d'en-tête.
+import { readFileSync } from "node:fs";
 
-import { chargerInterventions } from "./depot/interventions.js";
-import { chargerResidences } from "./depot/residences.js";
-import { chargerTechniciens } from "./depot/techniciens.js";
-
-const donnee = (nom) => fileURLToPath(new URL(`../donnees/${nom}`, import.meta.url));
-
-// Les jeux de données que l'interface web sait afficher.
-export const SOURCES = {
-  principal: { libelle: "Interventions", fichier: "interventions.csv" },
-  export: { libelle: "Export du tableur", fichier: "export-tableur.csv" },
-  portail: { libelle: "Demandes du portail", fichier: "demandes-du-portail.csv" },
-};
-
-export function chargerSource(source) {
-  return chargerTout(donnee((SOURCES[source] ?? SOURCES.principal).fichier));
+function lireCsv(nom) {
+  const chemin = new URL(`../donnees/${nom}`, import.meta.url);
+  const [entete, ...lignes] = readFileSync(chemin, "utf-8").trim().split("\n");
+  const colonnes = entete.split(";");
+  return lignes.map((ligne) => {
+    const valeurs = ligne.split(";");
+    return Object.fromEntries(colonnes.map((colonne, i) => [colonne, valeurs[i] ?? ""]));
+  });
 }
 
-export function chargerTout(fichierInterventions) {
+/**
+ * interventions : [{ reference, residence, lot, categorie, priorite, statut, dateCreation, technicien, commentaire }]
+ * residences    : Map code -> { code, nom, secteur, agence }
+ * techniciens   : [{ id, secteur, specialites: [catégories] }]
+ */
+export function chargerDonnees() {
   return {
-    interventions: chargerInterventions(fichierInterventions ?? donnee("interventions.csv")),
-    residences: chargerResidences(donnee("residences.csv")),
-    techniciens: chargerTechniciens(donnee("techniciens.csv")),
+    interventions: lireCsv("interventions.csv").map((l) => ({
+      reference: l.reference,
+      residence: l.residence,
+      lot: l.lot,
+      categorie: l.categorie,
+      priorite: l.priorite,
+      statut: l.statut,
+      dateCreation: l.date_creation,
+      technicien: l.technicien || null,
+      commentaire: l.commentaire,
+    })),
+    residences: new Map(lireCsv("residences.csv").map((l) => [l.code, l])),
+    techniciens: lireCsv("techniciens.csv").map((l) => ({
+      id: l.id,
+      secteur: l.secteur,
+      specialites: l.specialites.split("|"),
+    })),
   };
 }

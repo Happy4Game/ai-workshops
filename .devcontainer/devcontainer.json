@@ -15,7 +15,7 @@
   ],
   "portsAttributes": {
     "3000": {
-      "label": "Tableau de bord",
+      "label": "Application",
       "onAutoForward": "openPreview"
     }
   }

@@ -20,38 +20,28 @@ installer, pas de `npm install`.
 ## Démarrer
 
 ```
-npm test        # lancer les tests
-npm run web     # démarrer l'application
+npm test      # lancer les tests
+npm start     # démarrer l'application
 ```
 
-Ouvrez ensuite http://localhost:3000/ (dans Codespaces, l'aperçu s'ouvre tout seul). Vous y trouvez
-le tableau de bord des interventions et, sur http://localhost:3000/exercices, les exercices atelier
-par atelier.
+Ouvrez ensuite http://localhost:3000/ (dans Codespaces, l'aperçu s'ouvre tout seul) : c'est le
+tableau de bord des interventions, une seule page. Elle est recalculée à chaque rechargement :
+demandez une modification à votre agent, rechargez, et regardez ce qui a changé.
 
-Chaque page est recalculée à chaque rechargement : demandez une modification à votre agent,
-rechargez, et regardez ce qui a changé. C'est le moyen le plus simple de vérifier son travail.
-
-Sur le tableau de bord, le champ « Date de situation » simule la date du jour (les données fictives
-sont figées au 24 novembre 2026) et le menu « Données » charge un autre fichier d'interventions.
-
-Les mêmes informations existent en ligne de commande, pour ceux qui préfèrent le terminal :
-`node src/cli.js liste`, `retards`, `affecter`, `residences`, `commentaires`, `export`, avec les
-options `--date 2026-11-24` et `--fichier chemin.csv`.
+Les exercices sont dans `TICKETS.md`, trois au choix par atelier.
 
 ## Organisation
 
-- `src/config.js` : paramètres métier (délais, priorités, charge maximale)
-- `src/dates.js` : calculs de dates
-- `src/depot/` : lecture des fichiers CSV (interventions, résidences, techniciens)
-- `src/metier/` : règles métier (retards, tri, affectation des techniciens)
-- `src/rapports/` : mise en forme : `page.js` (tableau de bord), `exercices.js` (page des exercices), export hérité de l'ancien outil
-- `src/cli.js` : la même application en ligne de commande
-- `src/web.js` : serveur web de l'application, une branche par adresse
-- `src/donnees.js` : chargement des jeux de données
-- `donnees/` : jeux de données fictifs
+Cinq fichiers de code, pas de framework :
+
+- `src/serveur.js` : le serveur web
+- `src/donnees.js` : lecture des fichiers CSV
+- `src/regles.js` : les règles métier (retards, ordre d'affichage, proposition d'un technicien)
+- `src/page.js` : la page HTML du tableau de bord
+- `src/config.js` : les paramètres (délais, priorités, charge maximale)
+- `donnees/` : les données fictives
+- `tests/` : les tests (lanceur intégré à Node.js)
 - `docs/NOTES-HISTORIQUES.md` : notes laissées par l'équipe précédente
-- `tests/` : tests unitaires (lanceur de tests intégré à Node.js)
-- `TICKETS.md` : les exercices des ateliers, trois au choix pour chacun
 
 Committez à chaque étape qui fonctionne : c'est ce qui permet de revenir en arrière pendant les ateliers.
 Si vous êtes parti de l'archive zip plutôt que d'un clone, commencez par

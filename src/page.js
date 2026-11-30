@@ -1,8 +1,6 @@
-// Tableau de bord HTML : une page autonome, sans dépendance, générée à partir des données.
-import { CHARGE_MAX } from "../config.js";
-import { chargeParTechnicien, proposerTechnicien } from "../metier/affectation.js";
-import { ageEnJours, estEnRetard } from "../metier/retards.js";
-import { trierParPriorite } from "../metier/tri.js";
+// La page du tableau de bord : du HTML généré à partir des données, sans dépendance.
+import { CHARGE_MAX } from "./config.js";
+import { ageEnJours, chargeParTechnicien, estEnRetard, proposerTechnicien, trierParPriorite } from "./regles.js";
 
 export function echapper(texte) {
   return String(texte)
@@ -17,14 +15,6 @@ const STYLE = `
   header { background: #1f2a44; color: #fff; padding: 20px 32px; }
   header h1 { margin: 0; font-size: 22px; }
   header p { margin: 4px 0 0; opacity: .75; font-size: 14px; }
-  header a { color: #fff; }
-  .outils { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; background: #fff; border: 1px solid #e3e5ea; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 14px; }
-  .outils label { display: grid; gap: 4px; font-size: 12px; color: #5b6475; }
-  .outils input, .outils select, .outils button { font: inherit; padding: 6px 10px; border: 1px solid #c9cdd6; border-radius: 6px; background: #fff; }
-  .outils button { background: #1f2a44; color: #fff; border-color: #1f2a44; cursor: pointer; }
-  .outils .droite { margin-left: auto; }
-  main { padding: 24px 32px; max-width: 1200px; margin: 0 auto; }
-  h2 { font-size: 16px; margin: 32px 0 12px; }
   .cartes { display: flex; gap: 16px; flex-wrap: wrap; }
   .carte { background: #fff; border-radius: 8px; padding: 16px 20px; flex: 1; min-width: 160px; border: 1px solid #e3e5ea; }
   .carte .nombre { font-size: 32px; font-weight: 700; }
@@ -48,17 +38,14 @@ function carte(nombre, libelle, alerte = false) {
   return `<div class="carte${alerte ? " alerte" : ""}"><div class="nombre">${nombre}</div><div class="libelle">${echapper(libelle)}</div></div>`;
 }
 
-export function genererPage({ interventions, residences, techniciens, date, source = "principal", sources = {} }) {
-  const choixSource = Object.entries(sources).map(([cle, s]) =>
-    `<option value="${echapper(cle)}"${cle === source ? " selected" : ""}>${echapper(s.libelle)}</option>`).join("");
-  const parametres = `date=${encodeURIComponent(date)}&source=${encodeURIComponent(source)}`;
+export function genererPage({ interventions, residences, techniciens }, date) {
   const enCours = interventions.filter((i) => i.statut !== "cloturee");
   const retards = enCours.filter((i) => estEnRetard(i, date));
   const aAffecter = enCours.filter((i) => i.statut === "ouverte" && !i.technicien);
   const charge = chargeParTechnicien(interventions);
 
   const lignesInterventions = trierParPriorite(enCours).map((i) => {
-    const propose = i.technicien ? null : proposerTechnicien(i, techniciens, interventions, residences);
+    const propose = i.technicien ? null : proposerTechnicien(i, { techniciens, interventions, residences });
     const technicien = i.technicien
       ? echapper(i.technicien)
       : `<span class="discret">proposé : ${propose ? echapper(propose.id) : "personne"}</span>`;
@@ -97,15 +84,9 @@ export function genererPage({ interventions, residences, techniciens, date, sour
 <body>
 <header>
   <h1>Interventions : tableau de bord</h1>
-  <p>Situation au ${echapper(date)} · données fictives · <a href="/exercices">Voir les exercices</a></p>
+  <p>Situation au ${echapper(date)} · données fictives</p>
 </header>
 <main>
-  <form class="outils" method="get" action="/">
-    <label>Date de situation<input type="text" name="date" value="${echapper(date)}" size="12"></label>
-    <label>Données<select name="source">${choixSource}</select></label>
-    <button type="submit">Afficher</button>
-    <a class="droite" href="/export.txt?${parametres}">Export texte</a>
-  </form>
   <div class="cartes">
     ${carte(enCours.length, "interventions en cours")}
     ${carte(retards.length, "en retard", retards.length > 0)}

@@ -80,67 +80,63 @@ function versHtml(lignes) {
 }
 
 const STYLE = `
-  body { font-family: system-ui, sans-serif; margin: 0; background: #f4f5f7; color: #1f2430; }
-  header { background: #1f2a44; color: #fff; padding: 20px 32px; }
-  header h1 { margin: 0; font-size: 22px; }
-  header a { color: #fff; opacity: .75; font-size: 14px; }
-  main { padding: 24px 32px; max-width: 1200px; margin: 0 auto; }
-  h2 { font-size: 18px; margin: 40px 0 8px; }
-  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #5b6475; margin: 24px 0 8px; }
-  .filtres { display: flex; gap: 8px; flex-wrap: wrap; }
-  .filtres button { font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 16px; border: 1px solid #c9cdd6; background: #fff; cursor: pointer; }
-  .filtres button[aria-pressed="true"] { background: #1f2a44; color: #fff; border-color: #1f2a44; }
-  .objectif { color: #5b6475; font-size: 14px; max-width: 800px; }
-  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-  .exo { background: #fff; border: 1px solid #e3e5ea; border-radius: 8px; padding: 16px 20px; font-size: 14px; line-height: 1.5; }
-  .exo.reference { border-color: #3b6fd4; border-width: 2px; }
-  .exo .numero { font-size: 13px; font-weight: 700; color: #3b6fd4; }
-  .exo h4 { margin: 2px 0 8px; font-size: 16px; }
-  .exo ul, .exo ol, .objectif ol, .objectif ul { padding-left: 18px; margin: 8px 0; }
-  .exo p { margin: 8px 0; }
-  code { background: #eef0f3; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; background: #e3e5ea; margin-right: 4px; }
-  .n1 { background: #e6f1e4; color: #23592a; }
-  .n2 { background: #dfe9fb; color: #1b3f8b; }
-  .n3 { background: #fde0dd; color: #8c1d18; }
-  .ref { background: #1f2a44; color: #fff; }
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: #1f2430; }
+  main { padding: 32px; max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .lien { font-size: 14px; color: #5b6475; }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; margin: 24px 0 32px; border-bottom: 1px solid #e3e5ea; }
+  nav button { font: inherit; font-size: 15px; padding: 10px 16px; border: 0; border-bottom: 2px solid transparent; background: none; cursor: pointer; color: #5b6475; }
+  nav button[aria-selected="true"] { color: #1f2430; font-weight: 600; border-bottom-color: #1f2430; }
+  h2 { font-size: 24px; margin: 0 0 8px; }
+  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #5b6475; margin: 40px 0 0; }
+  .objectif { color: #5b6475; }
+  .exo { padding: 20px 0; border-bottom: 1px solid #e3e5ea; line-height: 1.55; }
+  .exo h4 { margin: 0; font-size: 17px; }
+  .exo .numero { color: #5b6475; font-weight: 400; margin-right: 8px; }
+  .exo .reperes { font-size: 13px; color: #5b6475; margin: 2px 0 8px; }
+  ul, ol { padding-left: 20px; margin: 8px 0; }
+  p { margin: 8px 0; }
+  code { background: #f1f2f5; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
   [hidden] { display: none; }
 `;
 
 const SCRIPT = `
-  const boutons = document.querySelectorAll(".filtres button");
-  boutons.forEach((bouton) => bouton.addEventListener("click", () => {
-    boutons.forEach((b) => b.setAttribute("aria-pressed", String(b === bouton)));
-    const filtre = bouton.dataset.filtre;
-    document.querySelectorAll(".exo").forEach((exo) => {
-      exo.hidden = filtre !== "tous" && exo.dataset[filtre] !== "oui";
-    });
-  }));
+  const onglets = document.querySelectorAll("nav button");
+  const montrer = (index) => {
+    onglets.forEach((o, i) => o.setAttribute("aria-selected", String(i === index)));
+    document.querySelectorAll("main > section").forEach((s, i) => { s.hidden = i !== index; });
+    history.replaceState(null, "", "#" + (index + 1));
+  };
+  onglets.forEach((o, i) => o.addEventListener("click", () => montrer(i)));
+  const depart = Number(location.hash.slice(1)) - 1;
+  montrer(depart >= 0 && depart < onglets.length ? depart : 0);
 `;
 
 function carte(e) {
-  const badges = [
-    e.reference ? '<span class="badge ref">référence</span>' : "",
-    e.niveau ? `<span class="badge n${echapper(e.niveau)}">niveau ${echapper(e.niveau)}</span>` : "",
-    e.sansCode ? '<span class="badge">sans code</span>' : "",
-  ].join("");
-  return `<article class="exo${e.reference ? " reference" : ""}" data-niveau1="${e.niveau === "1" ? "oui" : "non"}" data-niveau2="${e.niveau === "2" ? "oui" : "non"}" data-niveau3="${e.niveau === "3" ? "oui" : "non"}" data-sanscode="${e.sansCode ? "oui" : "non"}">
-    <div class="numero">${echapper(e.numero)}</div>
-    <h4>${enLigne(e.titre)}</h4>
-    <div>${badges}</div>
+  const reperes = [
+    e.reference ? "exercice de référence" : "",
+    e.niveau ? `niveau ${echapper(e.niveau)}` : "",
+    e.sansCode ? "sans code" : "",
+  ].filter(Boolean).join(" · ");
+  return `<article class="exo">
+    <h4><span class="numero">${echapper(e.numero)}</span>${enLigne(e.titre)}</h4>
+    ${reperes ? `<div class="reperes">${reperes}</div>` : ""}
     ${versHtml(e.lignes)}
   </article>`;
 }
 
 export function genererPageExercices(markdown) {
-  const sections = lireExercices(markdown).map((a) => {
+  const ateliers = lireExercices(markdown);
+  const onglets = ateliers.map((a) =>
+    `<button aria-selected="false">${enLigne(a.titre.split(" : ")[0])}</button>`).join("");
+  const sections = ateliers.map((a) => {
     const principaux = a.exercices.filter((e) => !e.bonus);
     const bonus = a.exercices.filter((e) => e.bonus);
     return `<section>
     <h2>${enLigne(a.titre)}</h2>
     <div class="objectif">${versHtml(a.lignes)}</div>
-    <div class="grille">${principaux.map(carte).join("\n")}</div>
-    ${bonus.length ? `<h3>Pour aller plus loin</h3><div class="grille">${bonus.map(carte).join("\n")}</div>` : ""}
+    ${principaux.map(carte).join("\n")}
+    ${bonus.length ? `<h3>Pour aller plus loin</h3>${bonus.map(carte).join("\n")}` : ""}
   </section>`;
   }).join("\n");
 
@@ -152,18 +148,10 @@ export function genererPageExercices(markdown) {
 <style>${STYLE}</style>
 </head>
 <body>
-<header>
-  <h1>Exercices des ateliers</h1>
-  <a href="/?date=2026-11-24">Voir le tableau de bord</a>
-</header>
 <main>
-  <div class="filtres">
-    <button data-filtre="tous" aria-pressed="true">Tous</button>
-    <button data-filtre="niveau1" aria-pressed="false">Niveau 1</button>
-    <button data-filtre="niveau2" aria-pressed="false">Niveau 2</button>
-    <button data-filtre="niveau3" aria-pressed="false">Niveau 3</button>
-    <button data-filtre="sanscode" aria-pressed="false">Sans code</button>
-  </div>
+  <h1>Exercices des ateliers</h1>
+  <a class="lien" href="/?date=2026-11-24">Voir le tableau de bord</a>
+  <nav>${onglets}</nav>
   ${sections}
 </main>
 <script>${SCRIPT}</script>

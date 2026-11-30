@@ -50,7 +50,7 @@ Retrouvez-les à l'écran, sans rien corriger. Une troisième anomalie est visib
 personne ne l'a signalée. Trouvez-la.
 
 - À livrer : le ticket T-03, vide pour l'instant dans `TICKETS.md`. Rédigez-le avec l'agent : ce qu'on voit, où regarder, ce qui est attendu, et à quoi on saura que c'est terminé.
-- Terminé quand : votre voisin peut retrouver l'anomalie en lisant seulement votre ticket.
+- Terminé quand : quelqu'un qui n'a jamais vu la page pourrait retrouver l'anomalie en lisant seulement votre ticket.
 
 ### 1.4 Le mode d'emploi de l'agent (étape 4, 15 min)
 
@@ -104,7 +104,7 @@ Complétez votre `AGENTS.md` avec deux rubriques courtes.
 ### 2.3 Les permissions (étape 3, 5 min)
 
 Décidez ce que votre agent peut faire seul et ce qui passe par vous : lire, écrire dans `src/`,
-lancer les tests, lancer d'autres commandes, committer, pousser.
+lancer les tests, lancer d'autres commandes, committer.
 
 - Terminé quand : votre choix est réglé dans l'outil si celui-ci le permet, et écrit en une ligne dans `AGENTS.md`.
 
@@ -145,10 +145,10 @@ Pour chaque ticket, le même parcours :
 1. **Le brief** : objectif, contexte, contraintes, critère de fin. Le ticket vous donne la matière.
 2. **Le plan** : demandez-le avant toute modification, faites-vous poser des questions, validez.
 3. **Les étapes** : une à la fois. Tests, rechargement de la page, commit.
-4. **La relecture** : votre voisin relit votre diff, vous relisez la sienne.
+4. **La relecture** : relisez la diff vous-même, puis faites-la relire par l'agent dans une nouvelle session, qui ne sait pas ce qui a été fait.
 5. **La fermeture** : cochez le ticket dans `TICKETS.md` et notez en une ligne ce que l'agent a raté ou ce que le harnais a rattrapé.
 
-Au débrief, chaque binôme annonce trois choses : les tickets fermés, une erreur de l'agent, un
+Au débrief, chacun annonce trois choses : les tickets fermés, une erreur de l'agent, un
 frein qui a servi.
 
 ---

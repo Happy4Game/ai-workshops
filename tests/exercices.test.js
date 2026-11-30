@@ -22,5 +22,5 @@ test("les repères d'un exercice sont lus", () => {
 test("la page contient tous les exercices", () => {
   const page = genererPageExercices(tickets);
   const total = lireExercices(tickets).reduce((n, a) => n + a.exercices.length, 0);
-  assert.equal(page.match(/<article/g).length, total);
+  assert.equal(page.match(/class="exo"/g).length, total);
 });

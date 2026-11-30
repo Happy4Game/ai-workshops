@@ -55,8 +55,23 @@ function enLigne(texte) {
     .replace(/`(.+?)`/g, "<code>$1</code>");
 }
 
+// Les puces qui commencent par un de ces mots deviennent des lignes étiquetées.
+const ETIQUETTES = ["Reproduire", "Attendu", "Terminé quand", "Point d'attention"];
+
+function puceVersHtml(texte) {
+  const etiquette = ETIQUETTES.find((e) => texte.startsWith(`${e} : `));
+  if (!etiquette) return `<div class="point"><span class="etiquette"></span><div>${enLigne(texte)}</div></div>`;
+  const reste = texte.slice(etiquette.length + 3);
+  const commande = reste.match(/^`([^`]+)`$/);
+  const contenu = commande
+    ? `<div class="commande"><code>${echapper(commande[1])}</code><button type="button" class="copier">Copier</button></div>`
+    : `<div>${enLigne(reste)}</div>`;
+  const classe = etiquette === "Terminé quand" ? " termine" : "";
+  return `<div class="point${classe}"><span class="etiquette">${echapper(etiquette)}</span>${contenu}</div>`;
+}
+
 // Rendu minimal : paragraphes, listes à puces et listes numérotées.
-function versHtml(lignes) {
+function versHtml(lignes, { etiquettes = false } = {}) {
   const blocs = [];
   let courant = null;
   for (const ligne of lignes) {
@@ -74,30 +89,59 @@ function versHtml(lignes) {
       courant.items.push(ligne.trim());
     }
   }
-  return blocs.map((b) => b.type === "p"
-    ? `<p>${enLigne(b.items.join(" "))}</p>`
-    : `<${b.type}>${b.items.map((i) => `<li>${enLigne(i)}</li>`).join("")}</${b.type}>`).join("\n");
+  return blocs.map((b) => {
+    if (b.type === "p") return `<p>${enLigne(b.items.join(" "))}</p>`;
+    if (b.type === "ul" && etiquettes) return `<div class="points">${b.items.map(puceVersHtml).join("")}</div>`;
+    return `<${b.type}>${b.items.map((i) => `<li>${enLigne(i)}</li>`).join("")}</${b.type}>`;
+  }).join("\n");
 }
 
 const STYLE = `
-  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; color: #1f2430; }
-  main { padding: 32px; max-width: 860px; margin: 0 auto; }
-  h1 { font-size: 20px; margin: 0 0 4px; }
-  .lien { font-size: 14px; color: #5b6475; }
-  nav { display: flex; gap: 4px; flex-wrap: wrap; margin: 24px 0 32px; border-bottom: 1px solid #e3e5ea; }
-  nav button { font: inherit; font-size: 15px; padding: 10px 16px; border: 0; border-bottom: 2px solid transparent; background: none; cursor: pointer; color: #5b6475; }
-  nav button[aria-selected="true"] { color: #1f2430; font-weight: 600; border-bottom-color: #1f2430; }
-  h2 { font-size: 24px; margin: 0 0 8px; }
-  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #5b6475; margin: 40px 0 0; }
-  .objectif { color: #5b6475; }
-  .exo { padding: 20px 0; border-bottom: 1px solid #e3e5ea; line-height: 1.55; }
-  .exo h4 { margin: 0; font-size: 17px; }
-  .exo .numero { color: #5b6475; font-weight: 400; margin-right: 8px; }
-  .exo .reperes { font-size: 13px; color: #5b6475; margin: 2px 0 8px; }
-  ul, ol { padding-left: 20px; margin: 8px 0; }
+  :root { --encre: #1f2430; --gris: #5b6475; --filet: #e3e5ea; --fond: #f6f7f9; --accent: #2f55c9; --accent-clair: #eaf0fd; --vert: #1f6b3a; --vert-clair: #e8f4ec; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin: 0; background: var(--fond); color: var(--encre); line-height: 1.55; }
+  main { padding: 32px 24px 80px; max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0; }
+  .intro { color: var(--gris); margin: 4px 0 0; }
+  .intro a { color: var(--gris); }
+  nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 24px 0 32px; }
+  nav button { font: inherit; text-align: left; padding: 12px 14px; border: 1px solid var(--filet); border-radius: 10px; background: #fff; cursor: pointer; color: var(--gris); }
+  nav button strong { display: block; color: var(--encre); font-size: 15px; }
+  nav button span { font-size: 13px; }
+  nav button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-clair); box-shadow: inset 0 0 0 1px var(--accent); }
+  nav button[aria-selected="true"] strong { color: var(--accent); }
+  h2 { font-size: 26px; margin: 0 0 16px; line-height: 1.25; }
+  .objectif { background: #fff; border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; padding: 14px 20px; }
+  .titre-bloc { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gris); margin: 36px 0 12px; }
+  .objectif .titre-bloc { margin: 0 0 4px; color: var(--accent); }
+  .exo { background: #fff; border: 1px solid var(--filet); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+  .exo.fait { border-color: var(--vert); }
+  .entete { display: flex; gap: 16px; align-items: flex-start; }
+  .numero { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--accent-clair); color: var(--accent); font-weight: 700; display: grid; place-items: center; }
+  .exo.fait .numero { background: var(--vert-clair); color: var(--vert); }
+  .exo h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+  .role { font-size: 13px; color: var(--gris); margin-top: 2px; }
+  .role strong { color: var(--accent); }
+  .corps { margin-top: 12px; }
+  .points { margin-top: 12px; border-top: 1px solid var(--filet); }
+  .point { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--filet); }
+  .etiquette { font-size: 13px; font-weight: 700; color: var(--gris); padding-top: 2px; }
+  .point.termine { background: var(--vert-clair); border-radius: 8px; border: 0; padding: 10px 12px; margin-top: 10px; grid-template-columns: 118px 1fr; }
+  .point.termine .etiquette { color: var(--vert); }
+  .commande { display: flex; gap: 8px; align-items: center; background: #1f2430; border-radius: 8px; padding: 8px 8px 8px 14px; }
+  .commande code { flex: 1; background: none; color: #fff; padding: 0; overflow-x: auto; white-space: nowrap; }
+  .copier { font: inherit; font-size: 13px; border: 0; border-radius: 6px; padding: 4px 10px; cursor: pointer; background: #3a4257; color: #fff; }
+  .fini { display: flex; gap: 8px; align-items: center; margin-top: 14px; font-size: 14px; color: var(--gris); cursor: pointer; }
+  .fini input { width: 18px; height: 18px; accent-color: var(--vert); }
+  details.exo { padding: 0; }
+  details.exo summary { padding: 14px 24px; cursor: pointer; font-weight: 600; }
+  details.exo summary .role { display: inline; font-weight: 400; margin-left: 8px; }
+  details.exo .corps { padding: 0 24px 18px; margin: 0; }
+  ul, ol { padding-left: 20px; margin: 6px 0; }
   p { margin: 8px 0; }
-  code { background: #f1f2f5; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+  code { background: #eef0f3; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
   [hidden] { display: none; }
+  @media (max-width: 600px) { .point, .point.termine { grid-template-columns: 1fr; gap: 2px; } }
 `;
 
 const SCRIPT = `
@@ -106,37 +150,78 @@ const SCRIPT = `
     onglets.forEach((o, i) => o.setAttribute("aria-selected", String(i === index)));
     document.querySelectorAll("main > section").forEach((s, i) => { s.hidden = i !== index; });
     history.replaceState(null, "", "#" + (index + 1));
+    window.scrollTo(0, 0);
   };
   onglets.forEach((o, i) => o.addEventListener("click", () => montrer(i)));
   const depart = Number(location.hash.slice(1)) - 1;
   montrer(depart >= 0 && depart < onglets.length ? depart : 0);
+
+  document.querySelectorAll(".copier").forEach((bouton) => bouton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(bouton.previousElementSibling.textContent);
+      bouton.textContent = "Copié";
+      setTimeout(() => { bouton.textContent = "Copier"; }, 1500);
+    } catch { /* presse-papiers indisponible : on sélectionne à la main */ }
+  }));
+
+  // Les cases « terminé » sont mémorisées dans le navigateur, rien de plus.
+  let faits = {};
+  try { faits = JSON.parse(localStorage.getItem("exercices-faits") ?? "{}"); } catch {}
+  document.querySelectorAll(".fini input").forEach((caseACocher) => {
+    const exo = caseACocher.closest(".exo");
+    const appliquer = () => exo.classList.toggle("fait", caseACocher.checked);
+    caseACocher.checked = Boolean(faits[caseACocher.value]);
+    appliquer();
+    caseACocher.addEventListener("change", () => {
+      faits[caseACocher.value] = caseACocher.checked;
+      try { localStorage.setItem("exercices-faits", JSON.stringify(faits)); } catch {}
+      appliquer();
+    });
+  });
 `;
 
+function role(e) {
+  const morceaux = [];
+  if (e.reference) morceaux.push("<strong>Exercice de référence</strong>, corrigé en débrief");
+  if (e.sansCode) morceaux.push("<strong>Sans code</strong> : vous dirigez l'agent, adapté aux non-développeurs");
+  if (e.niveau) morceaux.push(`niveau ${echapper(e.niveau)}`);
+  return morceaux.join(" · ");
+}
+
 function carte(e) {
-  const reperes = [
-    e.reference ? "exercice de référence" : "",
-    e.niveau ? `niveau ${echapper(e.niveau)}` : "",
-    e.sansCode ? "sans code" : "",
-  ].filter(Boolean).join(" · ");
   return `<article class="exo">
-    <h4><span class="numero">${echapper(e.numero)}</span>${enLigne(e.titre)}</h4>
-    ${reperes ? `<div class="reperes">${reperes}</div>` : ""}
-    ${versHtml(e.lignes)}
+    <div class="entete">
+      <div class="numero">${echapper(e.numero)}</div>
+      <div><h3>${enLigne(e.titre)}</h3><div class="role">${role(e)}</div></div>
+    </div>
+    <div class="corps">${versHtml(e.lignes, { etiquettes: true })}</div>
+    <label class="fini"><input type="checkbox" value="${echapper(e.numero)}"> J'ai terminé cet exercice</label>
   </article>`;
+}
+
+function carteBonus(e) {
+  return `<details class="exo">
+    <summary>${echapper(e.numero)} · ${enLigne(e.titre)}<span class="role">${role(e)}</span></summary>
+    <div class="corps">${versHtml(e.lignes, { etiquettes: true })}</div>
+  </details>`;
 }
 
 export function genererPageExercices(markdown) {
   const ateliers = lireExercices(markdown);
-  const onglets = ateliers.map((a) =>
-    `<button aria-selected="false">${enLigne(a.titre.split(" : ")[0])}</button>`).join("");
+  const onglets = ateliers.map((a) => {
+    const [nom, sujet = ""] = a.titre.split(" : ");
+    return `<button aria-selected="false"><strong>${enLigne(nom)}</strong><span>${enLigne(sujet.split(",")[0])}</span></button>`;
+  }).join("");
   const sections = ateliers.map((a) => {
     const principaux = a.exercices.filter((e) => !e.bonus);
     const bonus = a.exercices.filter((e) => e.bonus);
+    const consigne = principaux.length > 1 ? "Choisissez un exercice et allez au bout" : "L'exercice";
     return `<section>
     <h2>${enLigne(a.titre)}</h2>
-    <div class="objectif">${versHtml(a.lignes)}</div>
+    <div class="objectif"><div class="titre-bloc">Ce que vous travaillez</div>${versHtml(a.lignes)}</div>
+    <div class="titre-bloc">${consigne}</div>
     ${principaux.map(carte).join("\n")}
-    ${bonus.length ? `<h3>Pour aller plus loin</h3>${bonus.map(carte).join("\n")}` : ""}
+    ${bonus.length ? `<div class="titre-bloc">Vous avez fini en avance ? Pour aller plus loin</div>${bonus.map(carteBonus).join("\n")}` : ""}
   </section>`;
   }).join("\n");
 
@@ -144,13 +229,14 @@ export function genererPageExercices(markdown) {
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exercices des ateliers</title>
 <style>${STYLE}</style>
 </head>
 <body>
 <main>
   <h1>Exercices des ateliers</h1>
-  <a class="lien" href="/?date=2026-11-24">Voir le tableau de bord</a>
+  <p class="intro">Un exercice par atelier suffit. Pour vérifier votre travail d'un coup d'œil, ouvrez le <a href="/?date=2026-11-24">tableau de bord</a>.</p>
   <nav>${onglets}</nav>
   ${sections}
 </main>

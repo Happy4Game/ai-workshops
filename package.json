@@ -1,0 +1,14 @@
+{
+  "name": "atelier-interventions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dépôt d'exercice de la formation « Coder avec l'IA » (données fictives)",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "liste": "node src/cli.js liste",
+    "retards": "node src/cli.js retards",
+    "export": "node src/cli.js export"
+  }
+}

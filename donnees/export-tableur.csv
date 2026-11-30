@@ -1,0 +1,11 @@
+reference;residence;lot;categorie;priorite;statut;date_creation;technicien
+INT-0001;Les Hortillons;A-12;plomberie;urgente;ouverte;2026-11-21;
+INT-0002;Les Hortillons;B-03;chauffage;normale;planifiee;2026-11-18;TECH-04
+INT-0003;Saint-Leu;C-21;serrurerie;Urgente;ouverte;2026-11-20;
+INT-0004;Saint-Leu;A-02;electricite;basse;ouverte;2026-11-02;
+INT-0005;Les Hortillons;A-07;plomberie;normale;ouverte;2026-11-19;
+INT-0006;Beffroi;D-14;chauffage;Urgente;planifiee;2026-11-21;TECH-02
+INT-0007;Beffroi;D-02;menuiserie;basse;cloturee;2026-10-28;TECH-01
+INT-0008;Saint-Leu;B-11;plomberie;normale;cloturee;2026-11-10;TECH-04
+INT-0009;Beffroi;A-05;electricite;normale;ouverte;2026-11-22;
+INT-0010;Les Hortillons;C-09;serrurerie;urgente;cloturee;2026-11-15;TECH-03

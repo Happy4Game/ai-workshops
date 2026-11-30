@@ -156,12 +156,21 @@ const SCRIPT = `
   const depart = Number(location.hash.slice(1)) - 1;
   montrer(depart >= 0 && depart < onglets.length ? depart : 0);
 
+  // Copie : presse-papiers moderne, sinon ancienne méthode, sinon on sélectionne le texte.
+  const copier = async (code) => {
+    try { await navigator.clipboard.writeText(code.textContent); return true; } catch {}
+    const selection = window.getSelection();
+    const plage = document.createRange();
+    plage.selectNodeContents(code);
+    selection.removeAllRanges();
+    selection.addRange(plage);
+    try { if (document.execCommand("copy")) { selection.removeAllRanges(); return true; } } catch {}
+    return false;
+  };
   document.querySelectorAll(".copier").forEach((bouton) => bouton.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(bouton.previousElementSibling.textContent);
-      bouton.textContent = "Copié";
-      setTimeout(() => { bouton.textContent = "Copier"; }, 1500);
-    } catch { /* presse-papiers indisponible : on sélectionne à la main */ }
+    const reussi = await copier(bouton.previousElementSibling);
+    bouton.textContent = reussi ? "Copié" : "Sélectionné : Ctrl+C";
+    setTimeout(() => { bouton.textContent = "Copier"; }, 2000);
   }));
 
   // Les cases « terminé » sont mémorisées dans le navigateur, rien de plus.

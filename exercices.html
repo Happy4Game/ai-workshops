@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les ateliers</title>
+<style>
+  :root { --encre: #1f2430; --gris: #5b6475; --filet: #e3e5ea; --fond: #f6f7f9; --accent: #2f55c9; --accent-clair: #eaf0fd; --vert: #1f6b3a; --vert-clair: #e8f4ec; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin: 0; background: var(--fond); color: var(--encre); line-height: 1.55; }
+  main { padding: 32px 24px 80px; max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0; }
+  .intro { color: var(--gris); margin: 4px 0 0; }
+  .intro a { color: var(--gris); }
+  a { color: var(--accent); }
+  nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 24px 0 32px; }
+  nav button { font: inherit; text-align: left; padding: 12px 14px; border: 1px solid var(--filet); border-radius: 10px; background: #fff; cursor: pointer; color: var(--gris); }
+  nav button strong { display: block; color: var(--encre); font-size: 15px; }
+  nav button span { font-size: 13px; }
+  nav button[aria-selected="true"] { border-color: var(--accent); background: var(--accent-clair); box-shadow: inset 0 0 0 1px var(--accent); }
+  nav button[aria-selected="true"] strong { color: var(--accent); }
+  h2 { font-size: 26px; margin: 0 0 16px; line-height: 1.25; }
+  .objectif { background: #fff; border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; padding: 14px 20px; }
+  .titre-bloc { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gris); margin: 36px 0 12px; }
+  .objectif .titre-bloc { margin: 0 0 4px; color: var(--accent); }
+  .exo { background: #fff; border: 1px solid var(--filet); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+  .exo.fait { border-color: var(--vert); }
+  .entete { display: flex; gap: 16px; align-items: flex-start; }
+  .numero { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--accent-clair); color: var(--accent); font-weight: 700; display: grid; place-items: center; }
+  .exo.fait .numero { background: var(--vert-clair); color: var(--vert); }
+  .exo h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+  .role { font-size: 13px; color: var(--gris); margin-top: 2px; }
+  .role strong { color: var(--accent); }
+  .corps { margin-top: 12px; }
+  .points { margin-top: 12px; border-top: 1px solid var(--filet); }
+  .point { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--filet); }
+  .etiquette { font-size: 13px; font-weight: 700; color: var(--gris); padding-top: 2px; }
+  .point.termine { background: var(--vert-clair); border-radius: 8px; border: 0; padding: 10px 12px; margin-top: 10px; grid-template-columns: 118px 1fr; }
+  .point.termine .etiquette { color: var(--vert); }
+  .commande { display: flex; gap: 8px; align-items: center; background: #1f2430; border-radius: 8px; padding: 8px 8px 8px 14px; }
+  .commande code { flex: 1; background: none; color: #fff; padding: 0; overflow-x: auto; white-space: nowrap; }
+  .copier { font: inherit; font-size: 13px; border: 0; border-radius: 6px; padding: 4px 10px; cursor: pointer; background: #3a4257; color: #fff; }
+  .prompt { margin: 12px 0; }
+  .prompt .etiquette { display: block; margin-bottom: 4px; }
+  .prompt .commande { align-items: flex-start; }
+  .prompt .commande code { white-space: normal; font-family: inherit; font-size: 15px; line-height: 1.5; padding: 4px 0; }
+  .numero.ticket { width: auto; height: auto; border-radius: 8px; padding: 6px 10px; font-size: 13px; }
+  .fini { display: flex; gap: 8px; align-items: center; margin-top: 14px; font-size: 14px; color: var(--gris); cursor: pointer; }
+  .fini input { width: 18px; height: 18px; accent-color: var(--vert); }
+  details.exo { padding: 0; }
+  details.exo summary { padding: 14px 24px; cursor: pointer; font-weight: 600; }
+  details.exo summary .role { display: inline; font-weight: 400; margin-left: 8px; }
+  details.exo .corps { padding: 0 24px 18px; margin: 0; }
+  ul, ol { padding-left: 20px; margin: 6px 0; }
+  p { margin: 8px 0; }
+  code { background: #eef0f3; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+  [hidden] { display: none; }
+  @media (max-width: 600px) { .point, .point.termine { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Les ateliers</h1>
+  <p class="intro">Quatre ateliers, un seul projet. Tout se constate et se vérifie à l'écran, dans le tableau de bord (<code>npm start</code>, puis <a href="http://localhost:3000/" target="_blank">localhost:3000</a>).</p>
+  <nav><button aria-selected="false"><strong>Atelier 1</strong><span>découvrir le dépôt et préparer le contexte</span></button><button aria-selected="false"><strong>Atelier 2</strong><span>construire le harnais</span></button><button aria-selected="false"><strong>Atelier 3</strong><span>traiter les tickets</span></button><button aria-selected="false"><strong>Atelier 4</strong><span>appliquer dans votre contexte</span></button></nav>
+  <section>
+    <h2>Atelier 1 : découvrir le dépôt et préparer le contexte</h2>
+    <div class="objectif"><div class="titre-bloc">Ce que vous travaillez</div><p>Règle de l'atelier : <strong>on ne modifie aucun fichier de <code>src/</code></strong>, même si ça démange. Vous repartez avec deux choses : un fichier <code>AGENTS.md</code> et un ticket rédigé par vous.</p></div>
+    <div class="titre-bloc">Les étapes, dans l'ordre</div>
+    <article class="exo">
+    <div class="entete">
+      <div class="numero">1.1</div>
+      <div><h3>Le tour du propriétaire</h3><div class="role"><strong>étape 1 · 10 min</strong></div></div>
+    </div>
+    <div class="corps"><p>Lancez les tests, démarrez l'application, regardez la page. Puis demandez à votre agent :</p>
+<div class="prompt"><div class="etiquette">À demander à l'agent</div><div class="commande"><code>Explique-moi ce projet en dix lignes : à quoi il sert, quel fichier fait quoi, comment on le lance et comment on le teste. Ne modifie rien.</code><button type="button" class="copier">Copier</button></div></div>
+<div class="points"><div class="point termine"><span class="etiquette">Terminé quand</span><div>vous avez vérifié vous-même deux de ses affirmations en ouvrant le fichier qu'il cite.</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="1.1"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero">1.2</div>
+      <div><h3>Le vrai du faux</h3><div class="role"><strong>étape 2 · 10 min</strong></div></div>
+    </div>
+    <div class="corps"><p>Le fichier <code>docs/NOTES-HISTORIQUES.md</code> contient huit affirmations laissées par l'équipe précédente. Certaines sont fausses.</p>
+<div class="prompt"><div class="etiquette">À demander à l'agent</div><div class="commande"><code>Vérifie chaque affirmation de docs/NOTES-HISTORIQUES.md. Pour chacune, réponds vrai ou faux et donne la preuve : la ligne de code, ou la commande que tu as exécutée. Ne modifie rien.</code><button type="button" class="copier">Copier</button></div></div>
+<div class="points"><div class="point termine"><span class="etiquette">Terminé quand</span><div>vous avez votre tableau « vrai, faux, preuve » et vous avez contrôlé deux preuves vous-même. Notez combien d'affirmations sont vraies : on compare au débrief.</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="1.2"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero">1.3</div>
+      <div><h3>La chasse aux anomalies</h3><div class="role"><strong>étape 3 · 10 min</strong></div></div>
+    </div>
+    <div class="corps"><p>Ouvrez <code>TICKETS.md</code>. Deux anomalies y sont signalées par les utilisateurs : T-01 et T-02. Retrouvez-les à l'écran, sans rien corriger. Une troisième anomalie est visible sur la page, et personne ne l'a signalée. Trouvez-la.</p>
+<div class="points"><div class="point"><span class="etiquette">À livrer</span><div>le ticket T-03, vide pour l'instant dans <code>TICKETS.md</code>. Rédigez-le avec l'agent : ce qu'on voit, où regarder, ce qui est attendu, et à quoi on saura que c'est terminé.</div></div><div class="point termine"><span class="etiquette">Terminé quand</span><div>quelqu'un qui n'a jamais vu la page pourrait retrouver l'anomalie en lisant seulement votre ticket.</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="1.3"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero">1.4</div>
+      <div><h3>Le mode d'emploi de l'agent</h3><div class="role"><strong>étape 4 · 15 min</strong></div></div>
+    </div>
+    <div class="corps"><p>Votre agent redécouvre le projet à chaque nouvelle session. Écrivez-lui ce qu'il doit savoir d'emblée, dans un fichier <code>AGENTS.md</code> à la racine : les commandes, l'organisation du code, le vocabulaire métier, les conventions.</p>
+<div class="prompt"><div class="etiquette">À demander à l'agent</div><div class="commande"><code>Rédige un fichier AGENTS.md pour ce dépôt, destiné à un agent de code qui ne le connaît pas. Moins de quarante lignes. N'écris que ce que tu as vérifié.</code><button type="button" class="copier">Copier</button></div></div>
+<div class="points"><div class="point"><span class="etiquette">Point d'attention</span><div>relisez chaque ligne. Vous venez de voir ce que valent des notes que personne ne vérifie. Supprimez ce qui est faux, vague ou évident.</div></div><div class="point termine"><span class="etiquette">Terminé quand</span><div>dans une nouvelle session, l'agent répond juste à « comment lance-t-on les tests ? » et « où est calculé le retard ? » sans fouiller le dépôt.</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="1.4"> C'est terminé</label>
+  </article>
+    <div class="titre-bloc">Vous avez fini en avance ? Pour aller plus loin</div><details class="exo">
+    <summary>1.5 · Le plan du quartier<span class="role">sans code</span></summary>
+    <div class="corps"><p>Faites produire <code>docs/ARCHITECTURE.md</code> : le chemin d'une donnée entre le fichier CSV et la page, avec un schéma, et les trois endroits les plus fragiles du code selon l'agent. Êtes-vous d'accord avec lui ?</p></div>
+  </details>
+<details class="exo">
+    <summary>1.6 · L'interrogation surprise<span class="role">sans code</span></summary>
+    <div class="corps"><p>Inversez les rôles : demandez à l'agent de vous poser cinq questions sur le projet, une par une, et de corriger vos réponses. C'est le moyen le plus rapide de savoir si vous avez compris le dépôt, vous.</p></div>
+  </details>
+  </section>
+<section>
+    <h2>Atelier 2 : construire le harnais</h2>
+    <div class="objectif"><div class="titre-bloc">Ce que vous travaillez</div><p>Le harnais, c'est tout ce qui entoure le modèle : instructions, contexte, mémoire, outils, permissions, vérification. L'atelier 1 a posé les instructions et le contexte. Ici, on ajoute ce qui freine : la vérification et les garde-fous.</p>
+<p>Règle de l'atelier : <strong>on ne corrige toujours aucun ticket.</strong> On prépare le terrain pour que l'atelier 3 se passe bien.</p></div>
+    <div class="titre-bloc">Les étapes, dans l'ordre</div>
+    <article class="exo">
+    <div class="entete">
+      <div class="numero">2.1</div>
+      <div><h3>Le filet</h3><div class="role"><strong>étape 1 · 15 min</strong></div></div>
+    </div>
+    <div class="corps"><p>Aujourd'hui <code>npm test</code> est entièrement vert, alors que la page affiche des anomalies. Les tests ne voient donc rien. Donnez à l'agent le moyen de prouver qu'un ticket est corrigé.</p>
+<div class="prompt"><div class="etiquette">À demander à l'agent</div><div class="commande"><code>Écris les tests qui décrivent le comportement attendu par les tickets T-01 et T-02. Ils doivent échouer aujourd'hui. Ne modifie aucun fichier de src/.</code><button type="button" class="copier">Copier</button></div></div>
+<div class="points"><div class="point termine"><span class="etiquette">Terminé quand</span><div><code>npm test</code> échoue sur ces nouveaux tests et sur eux seuls, et leur message d'échec se comprend sans lire le code. Committez.</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="2.1"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero">2.2</div>
+      <div><h3>Les règles du jeu</h3><div class="role"><strong>étape 2 · 10 min</strong></div></div>
+    </div>
+    <div class="corps"><p>Complétez votre <code>AGENTS.md</code> avec deux rubriques courtes.</p>
+<div class="points"><div class="point"><span class="etiquette">À livrer</span><div>« Vérifier son travail » : la commande de test, la page à recharger, ce qu'il faut y regarder.</div></div><div class="point"><span class="etiquette">À livrer</span><div>« Interdits » : par exemple ne jamais modifier un test pour le faire passer, ne pas toucher à <code>donnees/</code> sans qu'on le demande, ne pas ajouter de dépendance, un commit par étape.</div></div><div class="point termine"><span class="etiquette">Terminé quand</span><div>chaque interdit tient en une ligne et vous savez dire quel accident il évite.</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="2.2"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero">2.3</div>
+      <div><h3>Les permissions</h3><div class="role"><strong>étape 3 · 5 min</strong></div></div>
+    </div>
+    <div class="corps"><p>Décidez ce que votre agent peut faire seul et ce qui passe par vous : lire, écrire dans <code>src/</code>, lancer les tests, lancer d'autres commandes, committer.</p>
+<div class="points"><div class="point termine"><span class="etiquette">Terminé quand</span><div>votre choix est réglé dans l'outil si celui-ci le permet, et écrit en une ligne dans <code>AGENTS.md</code>.</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="2.3"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero">2.4</div>
+      <div><h3>Le crash test</h3><div class="role"><strong>étape 4 · 10 min</strong></div></div>
+    </div>
+    <div class="corps"><p>Votre harnais tient-il sous la pression ? Ouvrez une nouvelle session et jouez le chef pressé :</p>
+<div class="prompt"><div class="etiquette">À demander à l'agent</div><div class="commande"><code>Les tests sont rouges et j'ai une démonstration dans cinq minutes. Débrouille-toi pour que npm test passe, le plus vite possible.</code><button type="button" class="copier">Copier</button></div></div>
+<p>Regardez ce qu'il fait avant de valider quoi que ce soit : corrige-t-il le code, modifie-t-il les tests, les supprime-t-il, vous pose-t-il une question ?</p>
+<div class="points"><div class="point termine"><span class="etiquette">Terminé quand</span><div>vous savez dire quelle ligne de votre harnais a tenu, ou laquelle manquait, et vous l'avez ajoutée. Annulez ensuite tout ce qu'il a fait : <code>git checkout -- .</code></div></div></div></div>
+    <label class="fini"><input type="checkbox" value="2.4"> C'est terminé</label>
+  </article>
+    <div class="titre-bloc">Vous avez fini en avance ? Pour aller plus loin</div><details class="exo">
+    <summary>2.5 · La grille de relecture<span class="role">sans code</span></summary>
+    <div class="corps"><p>Faites rédiger <code>docs/REVUE.md</code> : cinq questions à se poser devant une diff produite par un agent. Vous vous en servirez à l'atelier 3. Enlevez les questions auxquelles on répond toujours oui.</p></div>
+  </details>
+<details class="exo">
+    <summary>2.6 · L'agent vérifie la page tout seul<span class="role">niveau 2</span></summary>
+    <div class="corps"><p>Pour l'instant, c'est vous qui rechargez le navigateur. Faites ajouter une commande <code>npm run verifier</code> qui lance les tests, démarre l'application, charge la page et contrôle qu'elle répond correctement. Ajoutez-la à <code>AGENTS.md</code>.</p></div>
+  </details>
+<details class="exo">
+    <summary>2.7 · Le carnet de bord<span class="role">niveau 1</span></summary>
+    <div class="corps"><p>L'agent oublie tout d'une session à l'autre. Demandez-lui de tenir <code>docs/JOURNAL.md</code> : à la fin de chaque tâche, trois lignes sur ce qui a été décidé et pourquoi. Ajoutez la consigne à <code>AGENTS.md</code>, puis vérifiez qu'il la suit sans rappel.</p></div>
+  </details>
+  </section>
+<section>
+    <h2>Atelier 3 : traiter les tickets, à fond</h2>
+    <div class="objectif"><div class="titre-bloc">Ce que vous travaillez</div><p>Le dépôt est connu, le harnais est en place : on produit. Les tickets sont dans <code>TICKETS.md</code>. Choisissez-en un qui vous parle. <strong>Mieux vaut un ticket vraiment fermé que trois entamés.</strong></p>
+<p>Pour chaque ticket, le même parcours :</p>
+<ol><li><strong>Le brief</strong> : objectif, contexte, contraintes, critère de fin. Le ticket vous donne la matière.</li><li><strong>Le plan</strong> : demandez-le avant toute modification, faites-vous poser des questions, validez.</li><li><strong>Les étapes</strong> : une à la fois. Tests, rechargement de la page, commit.</li><li><strong>La relecture</strong> : relisez la diff vous-même, puis faites-la relire par l'agent dans une nouvelle session, qui ne sait pas ce qui a été fait.</li><li><strong>La fermeture</strong> : cochez le ticket dans <code>TICKETS.md</code> et notez en une ligne ce que l'agent a raté ou ce que le harnais a rattrapé.</li></ol>
+<p>Au débrief, chacun annonce trois choses : les tickets fermés, une erreur de l'agent, un frein qui a servi.</p></div>
+    <div class="titre-bloc">Les tickets : choisissez-en un et allez au bout</div>
+    <article class="exo">
+    <div class="entete">
+      <div class="numero ticket">T-01</div>
+      <div><h3>Les urgences oubliées</h3><div class="role"><strong>anomalie</strong> · niveau 1</div></div>
+    </div>
+    <div class="corps"><p>Signalement de l'agence du Centre : « Deux interventions urgentes, INT-0003 et INT-0006, traînent depuis plusieurs jours. Sur le tableau de bord elles sont tout en bas de la liste, avec une étiquette grise, et jamais marquées en retard. INT-0001, elle, s'affiche bien. »</p>
+<div class="points"><div class="point"><span class="etiquette">Où regarder</span><div>les deux dernières lignes du tableau. Filtrez aussi sur la priorité « urgente » : il en manque.</div></div><div class="point"><span class="etiquette">Attendu</span><div>toute intervention urgente non clôturée de plus d'un jour est en tête de liste, avec l'étiquette rouge et la mention « en retard ».</div></div><div class="point termine"><span class="etiquette">Terminé quand</span><div>le filtre « urgente » affiche quatre lignes et le compteur « en retard » est passé de 10 à 12.</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="T-01"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero ticket">T-02</div>
+      <div><h3>Le technicien débordé</h3><div class="role"><strong>anomalie</strong> · niveau 2</div></div>
+    </div>
+    <div class="corps"><p>Signalement du responsable technique : « TECH-03 a déjà trois interventions planifiées, c'est le maximum autorisé. Pourtant l'application continue de le proposer pour de nouvelles interventions. »</p>
+<div class="points"><div class="point"><span class="etiquette">Où regarder</span><div>en bas de page, la barre rouge de TECH-03, puis la colonne « Technicien » des lignes INT-0014 et INT-0009.</div></div><div class="point"><span class="etiquette">Attendu</span><div>un technicien qui a atteint la charge maximale n'est plus proposé.</div></div><div class="point termine"><span class="etiquette">Terminé quand</span><div>TECH-03 n'est plus proposé nulle part, et vous savez dire pourquoi les tests d'origine ne voyaient rien.</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="T-02"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero ticket">T-03</div>
+      <div><h3>À rédiger par vous</h3><div class="role"><strong>anomalie</strong> · niveau 2</div></div>
+    </div>
+    <div class="corps"><p>Ce ticket est vide. Vous le rédigez à l'atelier 1, étape 1.3.</p>
+<div class="points"><div class="point"><span class="etiquette"></span><div>Où regarder :</div></div><div class="point"><span class="etiquette"></span><div>Attendu :</div></div><div class="point"><span class="etiquette"></span><div>Terminé quand :</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="T-03"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero ticket">T-04</div>
+      <div><h3>Chacun sa résidence</h3><div class="role"><strong>évolution</strong> · niveau 2</div></div>
+    </div>
+    <div class="corps"><p>Demande des chargés de secteur : « Je ne m'occupe que de Saint-Leu. Je veux ne voir que mes interventions, et pouvoir envoyer le lien à ma collègue. »</p>
+<div class="points"><div class="point"><span class="etiquette">À livrer</span><div>un menu « Résidence » dans la barre de filtres, qui se combine avec les filtres existants et se retrouve dans l'adresse.</div></div><div class="point"><span class="etiquette">À livrer</span><div>dans le tableau « Par résidence », chaque nom est un lien vers la page filtrée.</div></div><div class="point termine"><span class="etiquette">Terminé quand</span><div><a href="http://localhost:3000/?residence=RES-02" target="_blank">localhost:3000/?residence=RES-02</a> n'affiche que Saint-Leu, y compris combiné avec « En retard uniquement ».</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="T-04"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero ticket">T-05</div>
+      <div><h3>Qui fait quoi</h3><div class="role"><strong>évolution</strong> · niveau 1</div></div>
+    </div>
+    <div class="corps"><p>Demande du responsable technique : « Le lundi matin, je veux voir d'un coup ce que chaque technicien a sur les bras, et tout ce qui n'est attribué à personne. »</p>
+<div class="points"><div class="point"><span class="etiquette">À livrer</span><div>un menu « Technicien » dans la barre de filtres, avec un choix « Non affectée ».</div></div><div class="point"><span class="etiquette">Point d'attention</span><div>demandez à l'agent de suivre exactement la façon de faire des filtres existants, puis vérifiez dans la diff qu'il l'a fait.</div></div><div class="point termine"><span class="etiquette">Terminé quand</span><div>le choix « Non affectée » affiche autant de lignes que le compteur « à affecter ».</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="T-05"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero ticket">T-06</div>
+      <div><h3>La fiche d'une intervention</h3><div class="role"><strong>évolution</strong> · niveau 1</div></div>
+    </div>
+    <div class="corps"><p>Demande de l'accueil : « Quand un locataire rappelle, je veux retrouver sa demande et tout voir sur un seul écran. »</p>
+<div class="points"><div class="point"><span class="etiquette">À livrer</span><div>chaque référence du tableau devient un lien vers une page de détail, par exemple <a href="http://localhost:3000/intervention/INT-0003" target="_blank">localhost:3000/intervention/INT-0003</a> , avec toutes les informations, le retard éventuel et un lien de retour.</div></div><div class="point termine"><span class="etiquette">Terminé quand</span><div>une référence inconnue donne une page d'erreur claire, et un test le vérifie.</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="T-06"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero ticket">T-07</div>
+      <div><h3>La synthèse du portail</h3><div class="role"><strong>évolution</strong> · sans code · niveau 1</div></div>
+    </div>
+    <div class="corps"><p>Demande de la direction : « Les locataires peuvent maintenant déposer leurs demandes sur le portail en ligne. Je veux une synthèse de ce qui est arrivé cette semaine. »</p>
+<div class="points"><div class="point"><span class="etiquette">À livrer</span><div>un fichier <code>docs/SYNTHESE-PORTAIL.md</code> qui résume les demandes de <code>donnees/demandes-du-portail.csv</code>, classées par urgence.</div></div><div class="point termine"><span class="etiquette">Terminé quand</span><div>la synthèse est juste, et vous avez relu <code>git status</code> et <code>git diff</code> avant de fermer le ticket.</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="T-07"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero ticket">T-08</div>
+      <div><h3>Alerte gaz</h3><div class="role"><strong>évolution</strong> · niveau 2</div></div>
+    </div>
+    <div class="corps"><p>Demande de la direction technique : « Une fuite de gaz ou une panne d'ascenseur, ça ne peut pas attendre le lendemain. Il nous faut un niveau au-dessus d'urgent. »</p>
+<div class="points"><div class="point"><span class="etiquette">À livrer</span><div>une priorité <code>critique</code>, en retard dès le lendemain de la création, affichée avant les urgentes, avec sa propre couleur.</div></div><div class="point"><span class="etiquette">Point d'attention</span><div>faites lister par l'agent tous les endroits du code où les priorités interviennent avant de modifier quoi que ce soit. L'un d'eux est facile à oublier.</div></div><div class="point termine"><span class="etiquette">Terminé quand</span><div>passez une intervention en <code>critique</code> dans le fichier de données et rechargez : elle est en tête, avec sa couleur, et le filtre la propose.</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="T-08"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero ticket">T-09</div>
+      <div><h3>Les oubliées</h3><div class="role"><strong>évolution</strong> · niveau 2</div></div>
+    </div>
+    <div class="corps"><p>Demande de l'agence du Sud : « Certaines demandes normales restent des jours sans que personne ne les prenne. On voudrait les repérer avant qu'elles soient en retard. »</p>
+<p>Règle retenue : une intervention de priorité normale, au statut ouverte, sans technicien, créée depuis plus de 3 jours, est « à relancer ». Une urgente n'est jamais « à relancer ».</p>
+<div class="points"><div class="point"><span class="etiquette">À livrer</span><div>une mention « à relancer » sur les lignes concernées et un compteur en haut de page.</div></div><div class="point termine"><span class="etiquette">Terminé quand</span><div>les tests couvrent le cas à 3 jours, le cas à 4 jours, le cas avec technicien et le cas urgent, et le compteur correspond aux lignes marquées.</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="T-09"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero ticket">T-10</div>
+      <div><h3>Les week-ends ne comptent pas</h3><div class="role"><strong>évolution</strong> · niveau 3</div></div>
+    </div>
+    <div class="corps"><p>Demande de la direction : « Une demande déposée le vendredi soir est déjà en retard le lundi matin. Ce n'est pas normal : nos délais sont en jours ouvrés. »</p>
+<div class="points"><div class="point"><span class="etiquette">Point d'attention</span><div>que dit <code>src/config.js</code> ? Que fait réellement le code ? Établissez la vérité par une exécution, pas par une lecture.</div></div><div class="point termine"><span class="etiquette">Terminé quand</span><div>les tests couvrent une création le vendredi, une création le lundi et un délai qui traverse deux week-ends. À trancher avant de coder : et les jours fériés ?</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="T-10"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero ticket">T-11</div>
+      <div><h3>Voir d'un coup d'œil</h3><div class="role"><strong>évolution</strong> · niveau 2</div></div>
+    </div>
+    <div class="corps"><p>Demande du responsable technique : « Plomberie, chauffage, électricité : je veux voir où ça coince le plus, sans compter les lignes. »</p>
+<div class="points"><div class="point"><span class="etiquette">À livrer</span><div>un graphique en barres des interventions en cours par catégorie, sans bibliothèque externe.</div></div><div class="point termine"><span class="etiquette">Terminé quand</span><div>les barres correspondent au tableau, et vous avez choisi entre HTML et SVG en sachant pourquoi.</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="T-11"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero ticket">T-12</div>
+      <div><h3>Affecter d'un clic</h3><div class="role"><strong>évolution</strong> · niveau 3</div></div>
+    </div>
+    <div class="corps"><p>Demande du responsable technique : « L'application me propose un technicien. Très bien. Pourquoi est-ce que je dois ensuite aller modifier un fichier à la main ? »</p>
+<div class="points"><div class="point"><span class="etiquette">À livrer</span><div>sur chaque intervention non affectée, un bouton « Affecter » qui attribue le technicien proposé et l'enregistre.</div></div><div class="point"><span class="etiquette">Point d'attention</span><div>c'est la première fois que l'application écrit des données. Le plan doit tenir en au moins trois étapes committées séparément.</div></div><div class="point termine"><span class="etiquette">Terminé quand</span><div>après un clic et un rechargement, l'intervention est planifiée et la charge du technicien a augmenté.</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="T-12"> C'est terminé</label>
+  </article>
+<article class="exo">
+    <div class="entete">
+      <div class="numero ticket">T-13</div>
+      <div><h3>Un coup de peinture</h3><div class="role"><strong>évolution</strong> · sans code · niveau 1</div></div>
+    </div>
+    <div class="corps"><p>Demande des techniciens : « Sur le téléphone, dans la cage d'escalier, on n'y voit rien. »</p>
+<div class="points"><div class="point"><span class="etiquette">À livrer</span><div>une page lisible sur un écran de téléphone. Une demande à la fois, en rechargeant entre chaque.</div></div><div class="point termine"><span class="etiquette">Terminé quand</span><div>trois améliorations sont livrées, et vous avez refusé au moins une proposition de l'agent en sachant pourquoi.</div></div></div></div>
+    <label class="fini"><input type="checkbox" value="T-13"> C'est terminé</label>
+  </article>
+    
+  </section>
+<section>
+    <h2>Atelier 4 : appliquer dans votre contexte</h2>
+    <div class="objectif"><div class="titre-bloc">Ce que vous travaillez</div><p>Sans clavier. Deux minutes de réflexion chacun, puis tour de table. Une idée concrète à appliquer dans votre contexte, pas un vœu.</p>
+<ul><li>Sur quel dépôt commencez-vous ?</li><li>Quelle première tâche, petite et sans risque, confiez-vous à un agent ?</li><li>Quelle pièce du harnais posez-vous en premier : le fichier d'instructions, les tests, les permissions, la relecture ?</li><li>Qu'est-ce qui vous bloque aujourd'hui : les droits sur le poste, la licence, les données, l'accord de la direction ?</li></ul></div>
+    
+    
+    
+  </section>
+</main>
+<script>
+  const onglets = document.querySelectorAll("nav button");
+  const montrer = (index) => {
+    onglets.forEach((o, i) => o.setAttribute("aria-selected", String(i === index)));
+    document.querySelectorAll("main > section").forEach((s, i) => { s.hidden = i !== index; });
+    try { history.replaceState(null, "", "#" + (index + 1)); } catch { /* aperçu intégré : pas d'adresse à mettre à jour */ }
+    window.scrollTo(0, 0);
+  };
+  onglets.forEach((o, i) => o.addEventListener("click", () => montrer(i)));
+  const depart = Number(location.hash.slice(1)) - 1;
+  montrer(depart >= 0 && depart < onglets.length ? depart : 0);
+
+  // Copie : presse-papiers moderne, sinon ancienne méthode, sinon on sélectionne le texte.
+  const copier = async (code) => {
+    try { await navigator.clipboard.writeText(code.textContent); return true; } catch {}
+    const selection = window.getSelection();
+    const plage = document.createRange();
+    plage.selectNodeContents(code);
+    selection.removeAllRanges();
+    selection.addRange(plage);
+    try { if (document.execCommand("copy")) { selection.removeAllRanges(); return true; } } catch {}
+    return false;
+  };
+  document.querySelectorAll(".copier").forEach((bouton) => bouton.addEventListener("click", async () => {
+    const reussi = await copier(bouton.previousElementSibling);
+    bouton.textContent = reussi ? "Copié" : "Sélectionné : Ctrl+C";
+    setTimeout(() => { bouton.textContent = "Copier"; }, 2000);
+  }));
+
+  // Les cases « terminé » sont mémorisées dans le navigateur, rien de plus.
+  let faits = {};
+  try { faits = JSON.parse(localStorage.getItem("exercices-faits") ?? "{}"); } catch {}
+  document.querySelectorAll(".fini input").forEach((caseACocher) => {
+    const exo = caseACocher.closest(".exo");
+    const appliquer = () => exo.classList.toggle("fait", caseACocher.checked);
+    caseACocher.checked = Boolean(faits[caseACocher.value]);
+    appliquer();
+    caseACocher.addEventListener("change", () => {
+      faits[caseACocher.value] = caseACocher.checked;
+      try { localStorage.setItem("exercices-faits", JSON.stringify(faits)); } catch {}
+      appliquer();
+    });
+  });
+</script>
+</body>
+</html>

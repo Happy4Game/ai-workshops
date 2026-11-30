@@ -29,6 +29,8 @@ tableau de bord des interventions, une seule page. Elle est recalculée à chaqu
 demandez une modification à votre agent, rechargez, et regardez ce qui a changé.
 
 Le déroulé des quatre ateliers est dans `ATELIERS.md`. Les tickets à traiter sont dans `TICKETS.md`.
+Pour les lire plus confortablement, ouvrez `exercices.html` dans votre navigateur : ce sont les mêmes
+contenus, atelier par atelier, avec les demandes à copier.
 
 ## Organisation
 

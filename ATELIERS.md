@@ -10,7 +10,7 @@ pourquoi vous faites confiance au résultat**. On y va en quatre temps.
 - **Atelier 1, découvrir.** On ne touche à rien. On fait connaissance avec le dépôt et on prépare le contexte de l'agent.
 - **Atelier 2, s'équiper.** On ne corrige toujours rien. On construit le harnais : ce qui permet à l'agent de vérifier son travail, et à vous de le tenir.
 - **Atelier 3, produire.** On traite les tickets, à fond.
-- **Atelier 4, transposer.** Sans clavier : qu'est-ce que vous en faites lundi, chez vous ?
+- **Atelier 4, transposer.** Sans clavier : comment appliquer tout cela dans votre contexte ?
 
 Pour démarrer : `npm test`, puis `npm start`, et ouvrez http://localhost:3000/ dans votre
 navigateur. La page se recalcule à chaque rechargement.
@@ -153,7 +153,7 @@ frein qui a servi.
 
 ---
 
-## Atelier 4 : et lundi ?
+## Atelier 4 : appliquer dans votre contexte
 
 Sans clavier. Deux minutes de réflexion chacun, puis tour de table. Une idée concrète à appliquer
 dans votre contexte, pas un vœu.

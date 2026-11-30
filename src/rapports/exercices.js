@@ -149,7 +149,7 @@ const SCRIPT = `
   const montrer = (index) => {
     onglets.forEach((o, i) => o.setAttribute("aria-selected", String(i === index)));
     document.querySelectorAll("main > section").forEach((s, i) => { s.hidden = i !== index; });
-    history.replaceState(null, "", "#" + (index + 1));
+    try { history.replaceState(null, "", "#" + (index + 1)); } catch { /* aperçu intégré : pas d'adresse à mettre à jour */ }
     window.scrollTo(0, 0);
   };
   onglets.forEach((o, i) => o.addEventListener("click", () => montrer(i)));

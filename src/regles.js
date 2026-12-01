@@ -8,17 +8,23 @@ export function ageEnJours(intervention, date) {
   return Math.round((Date.parse(date) - Date.parse(intervention.dateCreation)) / UN_JOUR);
 }
 
+// La priorité telle que les règles la comprennent : en minuscules, sans espaces autour.
+// Les saisies comme « Urgente » ou « urgente  » sont ainsi reconnues (ticket T-01).
+export function prioriteDe(intervention) {
+  return String(intervention.priorite ?? "").trim().toLowerCase();
+}
+
 // Une intervention non clôturée est en retard quand son délai est dépassé.
 export function estEnRetard(intervention, date) {
   if (intervention.statut === "cloturee") return false;
-  const delai = DELAIS[intervention.priorite] ?? DELAI_PAR_DEFAUT;
+  const delai = DELAIS[prioriteDe(intervention)] ?? DELAI_PAR_DEFAUT;
   return ageEnJours(intervention, date) > delai;
 }
 
 // Filtres de la page : { priorite, statut, retard }. Un filtre absent ou vide ne filtre rien.
 export function filtrer(interventions, filtres, date) {
   return interventions
-    .filter((i) => !filtres.priorite || i.priorite === filtres.priorite)
+    .filter((i) => !filtres.priorite || prioriteDe(i) === filtres.priorite)
     .filter((i) => !filtres.statut || i.statut === filtres.statut)
     .filter((i) => !filtres.retard || estEnRetard(i, date));
 }
@@ -26,7 +32,7 @@ export function filtrer(interventions, filtres, date) {
 // Par priorité, puis de la plus ancienne à la plus récente.
 export function trierParPriorite(interventions) {
   const rang = (i) => {
-    const position = PRIORITES.indexOf(i.priorite);
+    const position = PRIORITES.indexOf(prioriteDe(i));
     return position === -1 ? PRIORITES.length : position;
   };
   return [...interventions].sort(

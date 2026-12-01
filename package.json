@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "node src/serveur.js",
-    "test": "node --test"
+    "test": "node --test",
+    "verifier": "node scripts/verifier.js"
   }
 }

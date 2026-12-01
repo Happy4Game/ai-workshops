@@ -1,6 +1,6 @@
 // La page du tableau de bord : du HTML généré à partir des données, sans dépendance.
 import { CHARGE_MAX, PRIORITES } from "./config.js";
-import { ageEnJours, chargeParTechnicien, estEnRetard, filtrer, proposerTechnicien, trierParPriorite } from "./regles.js";
+import { ageEnJours, chargeParTechnicien, estEnRetard, filtrer, prioriteDe, proposerTechnicien, trierParPriorite } from "./regles.js";
 
 export function echapper(texte) {
   return String(texte)
@@ -96,7 +96,7 @@ export function genererPage({ interventions, residences, techniciens }, date, fi
       : `<span class="propose">proposé : ${propose ? echapper(propose.id) : "personne"}</span>`;
     return `<tr${enRetard ? ' class="ligne-retard"' : ""}>
       <td class="reference">${echapper(i.reference)}</td>
-      <td><span class="badge ${echapper(i.priorite)}">${echapper(i.priorite)}</span></td>
+      <td><span class="badge ${echapper(prioriteDe(i))}">${echapper(prioriteDe(i))}</span></td>
       <td>${echapper(STATUTS[i.statut] ?? i.statut)}</td>
       <td>${echapper(residences.get(i.residence)?.nom)}<div class="secondaire">Lot ${echapper(i.lot)}</div></td>
       <td>${echapper(i.categorie)}<div class="secondaire">${echapper(i.commentaire)}</div></td>

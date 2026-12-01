@@ -14,7 +14,7 @@ Cochez un ticket quand il est fermé : test vert, page vérifiée, diff relue.
 
 ### T-01 Les urgences oubliées (anomalie, niveau 1)
 
-- [ ] Fermé
+- [x] Fermé
 
 Signalement de l'agence du Centre : « Deux interventions urgentes, INT-0003 et INT-0006, traînent
 depuis plusieurs jours. Sur le tableau de bord elles sont tout en bas de la liste, avec une

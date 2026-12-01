@@ -35,15 +35,20 @@ maximum autorisé. Pourtant l'application continue de le proposer pour de nouvel
 - Attendu : un technicien qui a atteint la charge maximale n'est plus proposé.
 - Terminé quand : TECH-03 n'est plus proposé nulle part, et vous savez dire pourquoi les tests d'origine ne voyaient rien.
 
-### T-03 À rédiger par vous (anomalie, niveau 2)
+### T-03 La résidence « undefined » (anomalie, niveau 2)
 
 - [ ] Fermé
 
-Ce ticket est vide. Vous le rédigez à l'atelier 1, étape 1.3.
+Constat : dans le tableau « Interventions en cours », la ligne INT-0017 (plomberie, « Tache
+d'humidité au plafond de la salle de bain ») affiche le mot `undefined` à la place du nom de la
+résidence. L'intervention est rattachée à la résidence `RES-99`, qui n'existe pas dans
+`donnees/residences.csv`. Personne ne peut savoir où envoyer un technicien, l'application propose
+« personne », et l'intervention disparaît du tableau « Par résidence » : ses lignes totalisent
+18 interventions en cours alors que le compteur du haut en annonce 19.
 
-- Où regarder :
-- Attendu :
-- Terminé quand :
+- Où regarder : http://localhost:3000/ , colonne « Résidence » de la ligne INT-0017 ; puis additionner la colonne « En cours » du tableau « Par résidence » (4 + 3 + 4 + 4 + 3 = 18) et comparer au compteur « interventions en cours » (19).
+- Attendu : le mot `undefined` n'apparaît jamais sur la page. Une intervention dont la résidence est inconnue est affichée comme « Résidence inconnue (RES-99) », bien visible, et elle est comptée quelque part dans « Par résidence » (par exemple une ligne « Résidence inconnue »), pour que les totaux concordent.
+- Terminé quand : la page ne contient plus `undefined`, la somme de la colonne « En cours » du tableau « Par résidence » est égale au compteur « interventions en cours », et un test vérifie le cas d'une résidence inconnue.
 
 ---
 
